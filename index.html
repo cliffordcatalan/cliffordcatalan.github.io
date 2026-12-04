@@ -71,6 +71,11 @@
   .intro > div { flex:1; }
   .portrait { order:2; width:300px; max-width:100%; height:auto; border-radius:18px; border:2px solid var(--accent); }
   @media (max-width:760px) { .intro { flex-direction:column; align-items:flex-start; gap:24px; } .portrait { order:0; width:200px; align-self:center; } }
+  #inquiry-form { display:grid; gap:14px; max-width:620px; }
+  #inquiry-form label { display:grid; gap:6px; font-weight:600; }
+  #inquiry-form input, #inquiry-form textarea { width:100%; padding:12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
+  #inquiry-form input:focus, #inquiry-form textarea:focus { outline:2px solid var(--accent); }
+  #inquiry-form:hover { transform:none; }
 </style>
 </head>
 <body>
@@ -181,12 +186,25 @@
 
 <section id="game">
   <h2>Profit Rescue: Automate Before It Drains</h2>
-  <p class="hint">Every manual task drains your budget. Tap a leaking task to automate it. Each automation takes a few seconds to recharge before you can build the next, so stop the biggest leaks first. This is a game with made-up numbers.</p>
+  <p class="hint">Every manual task is a money drain. Tap a red task to automate it. The faster you tap, the more you save. This is a game with made-up numbers.</p>
   <button class="btn" id="start" type="button">Start the Challenge</button>
   <p class="money" id="money">$1,000</p>
   <p id="status" aria-live="polite">Can you survive 30 seconds?</p>
   <div id="board" class="grid"></div>
-  <p id="cta" hidden><a class="btn urgent" href="#contact">🚨 STOP THE LEAK NOW →</a><br><strong>Is your business leaking too? Don't wait, let's talk.</strong></p>
+  <p id="cta" hidden><a class="btn urgent" href="#inquiry">Stop My Money Drain →</a><br><strong>Games reset. Lost hours don't. Tell me which task keeps eating yours.</strong></p>
+</section>
+
+<section id="inquiry">
+  <h2>Send an Inquiry</h2>
+  <p class="hint">Tell me about the task you want to automate. The button opens your email app with your message ready to send.</p>
+  <form id="inquiry-form" class="card">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Business name (optional)<input name="business" autocomplete="organization"></label>
+    <label>What would you like to automate?<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Open Email to Send</button>
+    <p>No email app? Write to Catalan.cliffordpas@gmail.com</p>
+  </form>
 </section>
 
 <section id="contact">
@@ -205,25 +223,24 @@
   var $ = function (id) { return document.getElementById(id); };
   var start = $('start'), money = $('money'), status = $('status'), board = $('board'), cta = $('cta');
   var list = [['Data entry', 12], ['Follow-up emails', 9], ['Daily reports', 15], ['Answering FAQs', 7], ['Social posting', 5], ['Bid searching', 18]];
-  var cash, time, wait, tasks, timer;
+  var cash, time, tasks, timer;
   function draw() {
     money.textContent = '$' + Math.max(0, Math.round(cash)).toLocaleString('en-US');
     money.classList.toggle('low', cash < 350);
     tasks.forEach(function (t) {
-      t.el.disabled = !t.on || t.auto || wait > 0;
+      t.el.disabled = !t.on || t.auto;
       t.el.className = 'leak' + (t.auto ? ' done' : t.on ? ' on' : '');
       t.el.textContent = t.name + (t.auto ? ' ✓ Automated' : t.on ? ' −$' + t.cost + '/sec' : ' (waiting)');
     });
   }
   function end(msg) {
-    clearInterval(timer); wait = 1; draw();
+    clearInterval(timer); tasks.forEach(function (t) { t.on = t.on && t.auto; }); draw();
     status.textContent = msg; cta.hidden = false;
     start.disabled = false; start.textContent = 'Play again';
   }
   function tick() {
     time += 1;
-    if (wait > 0) wait -= 1;
-    if (time % 3 === 0) {
+    if (time % 2 === 0) {
       var idle = tasks.filter(function (t) { return !t.on; });
       if (idle.length) idle[Math.floor(Math.random() * idle.length)].on = true;
     }
@@ -231,16 +248,16 @@
     draw();
     if (cash <= 0) return end('Budget gone! Manual work drained everything.');
     if (time >= 30) return end('You survived with ' + money.textContent + ' left. Automation paid off.');
-    status.textContent = (30 - time) + ' seconds left · ' + (wait > 0 ? 'Building automation… ' + wait + 's' : 'Ready to automate');
+    status.textContent = (30 - time) + ' seconds left';
   }
   start.addEventListener('click', function () {
-    cash = 1000; time = 0; wait = 0; board.textContent = ''; cta.hidden = true;
+    cash = 1000; time = 0; board.textContent = ''; cta.hidden = true;
     tasks = list.map(function (item) {
       var t = { name: item[0], cost: item[1], on: false, auto: false, el: document.createElement('button') };
       t.el.type = 'button';
-      t.el.addEventListener('click', function () { t.auto = true; wait = 4; draw();
+      t.el.addEventListener('click', function () { t.auto = true; draw();
         if (tasks.every(function (x) { return x.auto; })) {
-          end('All leaks stopped! You saved ' + money.textContent + '.');
+          end('Money drain stopped! You saved ' + money.textContent + '.');
           cta.scrollIntoView({ block: 'nearest' });
         }
       });
@@ -248,10 +265,19 @@
       return t;
     });
     tasks[Math.floor(Math.random() * tasks.length)].on = true;
-    start.disabled = true; draw(); status.textContent = '30 seconds left · Ready to automate';
+    start.disabled = true; draw(); status.textContent = '30 seconds left';
     timer = setInterval(tick, 1000);
   });
 })();
 </script>
+<script>
+document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target.elements;
+  var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + '\nBusiness: ' + f.business.value + '\n\n' + f.message.value;
+  window.location.href = 'mailto:Catalan.cliffordpas@gmail.com?subject=' + encodeURIComponent('Automation inquiry from ' + f.name.value) + '&body=' + encodeURIComponent(body);
+});
+</script>
 </body>
 </html>
+
