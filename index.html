@@ -76,6 +76,14 @@
   #inquiry-form input, #inquiry-form textarea { width:100%; padding:12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
   #inquiry-form input:focus, #inquiry-form textarea:focus { outline:2px solid var(--accent); }
   #inquiry-form:hover { transform:none; }
+  .stage { display:block; position:relative; }
+  .hl { position:absolute; border:3px solid #0a8f7c; border-radius:6px; background:rgba(56,217,192,.28); box-shadow:0 0 14px #38d9c0; pointer-events:none; animation:blip .5s ease-out; }
+  .hl.past { background:rgba(56,217,192,.14); box-shadow:none; border-width:2px; animation:none; }
+  @keyframes blip { from { transform:scale(1.15); opacity:0; } }
+  .demo { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }
+  .demo .btn { margin:0; } .demo .btn:disabled { opacity:.6; cursor:default; }
+  .step { color:var(--accent); font-weight:600; }
+  @media (prefers-reduced-motion:reduce) { .hl { animation:none; } }
 </style>
 </head>
 <body>
@@ -137,22 +145,25 @@
 
 <section id="works">
   <h2>Previous Works</h2>
-  <p class="hint">Click a diagram to view it full size.</p>
+  <p class="hint">Press Test workflow to watch a simulated run. Click a diagram to view it full size.</p>
   <div class="works">
     <article class="card">
-      <a class="shot" href="procurement-pipeline.png" target="_blank" rel="noopener"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"></a>
+      <a class="shot" href="procurement-pipeline.png" target="_blank" rel="noopener"><span class="stage"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"></span></a>
+      <div class="demo" data-steps='[["Daily job starts the scraper", [[2.41, 17.92, 15.52, 9.15]]], ["Python and Playwright collect notices", [[20.9, 17.92, 15.52, 9.15]]], ["Data is cleaned into a CSV", [[39.38, 17.92, 15.52, 9.15]]], ["n8n schedule runs", [[2.41, 36.59, 12.55, 9.15]]], ["CSV is downloaded", [[17.31, 36.59, 12.55, 9.15]]], ["CSV is read, one item per notice", [[32.21, 36.59, 12.55, 9.15]]], ["Filtered by keyword and area", [[47.1, 36.59, 12.55, 9.15]]], ["Expired and already-seen notices removed", [[62.0, 36.59, 12.55, 9.15]]], ["Routed by area", [[76.9, 36.59, 12.55, 9.15]]], ["Saved to Google Sheets and summarized", [[76.0, 65.06, 10.14, 9.28], [87.31, 65.06, 10.14, 9.28], [62.28, 65.06, 11.93, 9.28]]], ["Email and Slack reports sent", [[56.69, 83.74, 11.24, 7.75], [68.62, 83.74, 11.31, 7.75]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
       <h3>PhilGEPS Bid Monitoring System</h3>
       <p>Client work at Lvrage. A daily automated briefing on procurement notices, with duplicates and expired items detected.</p>
       <div class="tags"><span>n8n</span><span>Python</span><span>Playwright</span><span>Google Sheets</span><span>Slack</span></div>
     </article>
     <article class="card">
-      <a class="shot" href="video-automation.png" target="_blank" rel="noopener"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"></a>
+      <a class="shot" href="video-automation.png" target="_blank" rel="noopener"><span class="stage"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"></span></a>
+      <div class="demo" data-steps='[["Schedule starts the run", [[2.71, 14.02, 16.56, 12.94]]], ["AI writes the video prompt", [[22.21, 14.02, 16.56, 12.94]]], ["Request is signed", [[41.72, 14.02, 16.56, 12.94]]], ["Access token received", [[61.23, 14.02, 16.56, 12.94]]], ["Video generation starts", [[80.73, 14.02, 16.56, 12.94]]], ["Waiting for the video", [[80.73, 43.53, 16.56, 12.94]]], ["Checking its status", [[61.23, 43.53, 16.56, 12.94]]], ["Video is done", [[41.72, 43.53, 16.56, 12.94]]], ["Content check passed", [[22.21, 43.53, 16.56, 12.94]]], ["No API errors", [[2.71, 43.53, 16.56, 12.94]]], ["Converted to a video file", [[2.71, 73.04, 16.56, 12.94]]], ["Posted to YouTube and Facebook", [[30.33, 62.87, 16.56, 12.94], [30.33, 83.08, 16.56, 12.94]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
       <h3>AI Social Media Video Automation</h3>
       <p>Independent project. Generates AI videos and publishes them to YouTube and Facebook twice daily.</p>
       <div class="tags"><span>n8n</span><span>GPT-4.1</span><span>Veo 3.1</span><span>Vertex AI</span></div>
     </article>
     <article class="card">
-      <a class="shot" href="chatbot-workflow.png" target="_blank" rel="noopener"><img src="chatbot-workflow.png" alt="Diagram of the Facebook Messenger support chatbot workflow" loading="lazy"></a>
+      <a class="shot" href="chatbot-workflow.png" target="_blank" rel="noopener"><span class="stage"><img src="chatbot-workflow.png" alt="Diagram of the Facebook Messenger support chatbot workflow" loading="lazy"></span></a>
+      <div class="demo" data-steps='[["Customer sends a message", [[1.88, 36.67, 13.75, 15.56]]], ["n8n receives it", [[20.62, 36.67, 13.75, 15.56]]], ["AI agent reads the question", [[41.88, 35.56, 16.25, 17.78]]], ["Agent uses its model, memory and knowledge base", [[16.25, 67.26, 15.0, 12.15], [33.75, 67.26, 15.0, 12.15], [51.25, 67.26, 15.0, 12.15]]], ["Reply is formatted", [[68.75, 67.26, 15.0, 12.15]]], ["Reply sent through Meta Graph API", [[64.38, 36.67, 13.75, 15.56]]], ["Customer gets the answer", [[84.38, 36.67, 13.75, 15.56]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
       <h3>Customer Support AI Chatbot</h3>
       <p>Independent project. A multilingual 24/7 chatbot using a Google Docs knowledge base, with human escalation for unanswered questions.</p>
       <div class="tags"><span>n8n</span><span>Meta Graph API</span><span>OpenRouter</span></div>
@@ -191,7 +202,7 @@
   <p class="money" id="money">$1,000</p>
   <p id="status" aria-live="polite">Can you survive 30 seconds?</p>
   <div id="board" class="grid"></div>
-  <p id="cta" hidden><a class="btn urgent" href="#inquiry">Stop My Money Drain →</a><br><strong>Games reset. Lost hours don't. Tell me which task keeps draining yours.</strong></p>
+  <p id="cta" hidden><a class="btn urgent" href="#inquiry">Stop My Money Drain →</a><br><strong>Games reset. Lost hours don't. Tell me which task keeps eating yours.</strong></p>
 </section>
 
 <section id="inquiry">
@@ -278,6 +289,32 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
   window.location.href = 'mailto:Catalan.cliffordpas@gmail.com?subject=' + encodeURIComponent('Automation inquiry from ' + f.name.value) + '&body=' + encodeURIComponent(body);
 });
 </script>
+<script>
+document.querySelectorAll('.demo').forEach(function (demo) {
+  var btn = demo.querySelector('button'), label = demo.querySelector('.step');
+  var stage = demo.parentNode.querySelector('.stage'), steps = JSON.parse(demo.dataset.steps);
+  btn.addEventListener('click', function () {
+    var i = 0;
+    stage.querySelectorAll('.hl').forEach(function (x) { x.remove(); });
+    btn.disabled = true; btn.textContent = 'Running…';
+    (function next() {
+      stage.querySelectorAll('.hl').forEach(function (x) { x.classList.add('past'); });
+      if (i === steps.length) {
+        label.textContent = '✓ Simulation complete'; btn.disabled = false; btn.textContent = '↻ Run again';
+        return;
+      }
+      steps[i][1].forEach(function (p) {
+        var d = document.createElement('span');
+        d.className = 'hl';
+        d.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;height:' + p[3] + '%';
+        stage.appendChild(d);
+      });
+      label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i][0];
+      i += 1;
+      setTimeout(next, 900);
+    })();
+  });
+});
+</script>
 </body>
 </html>
-
