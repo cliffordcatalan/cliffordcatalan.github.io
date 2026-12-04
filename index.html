@@ -84,6 +84,11 @@
   .demo .btn { margin:0; } .demo .btn:disabled { opacity:.6; cursor:default; }
   .step { color:var(--accent); font-weight:600; }
   @media (prefers-reduced-motion:reduce) { .hl { animation:none; } }
+  .case { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:12px 0; }
+  .case > div { border-left:3px solid var(--accent); padding-left:12px; }
+  .case h4 { color:var(--accent); }
+  .works details { margin:0 0 12px; } .works ol { margin-top:8px; padding-left:22px; }
+  .works .card:hover { transform:none; }
 </style>
 </head>
 <body>
@@ -151,24 +156,29 @@
       <a class="shot" href="procurement-pipeline.png" target="_blank" rel="noopener"><span class="stage"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"></span></a>
       <div class="demo" data-steps='[["Daily job starts the scraper", [[2.41, 17.92, 15.52, 9.15]]], ["Python and Playwright collect notices", [[20.9, 17.92, 15.52, 9.15]]], ["Data is cleaned into a CSV", [[39.38, 17.92, 15.52, 9.15]]], ["n8n schedule runs", [[2.41, 36.59, 12.55, 9.15]]], ["CSV is downloaded", [[17.31, 36.59, 12.55, 9.15]]], ["CSV is read, one item per notice", [[32.21, 36.59, 12.55, 9.15]]], ["Filtered by keyword and area", [[47.1, 36.59, 12.55, 9.15]]], ["Expired and already-seen notices removed", [[62.0, 36.59, 12.55, 9.15]]], ["Routed by area", [[76.9, 36.59, 12.55, 9.15]]], ["Saved to Google Sheets and summarized", [[76.0, 65.06, 10.14, 9.28], [87.31, 65.06, 10.14, 9.28], [62.28, 65.06, 11.93, 9.28]]], ["Email and Slack reports sent", [[56.69, 83.74, 11.24, 7.75], [68.62, 83.74, 11.31, 7.75]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
       <h3>PhilGEPS Bid Monitoring System</h3>
-      <p>Client work at Lvrage. An automated n8n pipeline that tracks new bid opportunities on the Philippine government procurement portal and reports the relevant ones daily, handling roughly 100 to 500 notices per day.</p>
-      <p>A scheduled Python and Playwright scraper on a VPS collects the notices. n8n parses them, removes expired and duplicate entries, filters by keyword and area, logs results to Google Sheets and sends email and Slack summaries.</p>
+      <p>Client work at Lvrage.</p>
+      <div class="case"><div><h4>Problem</h4><p>Tracking new bid opportunities on the Philippine government procurement portal was a time-consuming manual process.</p></div><div><h4>Solution</h4><p>An automated n8n pipeline that tracks new opportunities and reports the relevant ones daily.</p></div><div><h4>Outcome</h4><p>Handles roughly 100 to 500 notices per day, with email and Slack summaries.</p></div></div>
+      <details><summary>See how it works</summary><ol><li>A scheduled Python and Playwright scraper on a VPS collects the notices.</li><li>n8n parses them and removes expired and duplicate entries.</li><li>Notices are filtered by keyword and area.</li><li>Results are logged to Google Sheets.</li><li>Email and Slack summaries are sent.</li></ol></details>
       <p><strong>Credits:</strong> scraping by the open-source PhilGEPS scraper by nathgsa. The n8n automation, filtering, reporting and scheduling are my own work.</p>
       <div class="tags"><span>n8n</span><span>Python</span><span>SMTP</span><span>Google Sheets</span><span>Slack</span></div>
     </article>
     <article class="card">
       <a class="shot" href="video-automation.png" target="_blank" rel="noopener"><span class="stage"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"></span></a>
       <div class="demo" data-steps='[["Schedule starts the run", [[2.71, 14.02, 16.56, 12.94]]], ["AI writes the video prompt", [[22.21, 14.02, 16.56, 12.94]]], ["Request is signed", [[41.72, 14.02, 16.56, 12.94]]], ["Access token received", [[61.23, 14.02, 16.56, 12.94]]], ["Video generation starts", [[80.73, 14.02, 16.56, 12.94]]], ["Waiting for the video", [[80.73, 43.53, 16.56, 12.94]]], ["Checking its status", [[61.23, 43.53, 16.56, 12.94]]], ["Video is done", [[41.72, 43.53, 16.56, 12.94]]], ["Content check passed", [[22.21, 43.53, 16.56, 12.94]]], ["No API errors", [[2.71, 43.53, 16.56, 12.94]]], ["Converted to a video file", [[2.71, 73.04, 16.56, 12.94]]], ["Posted to YouTube and Facebook", [[30.33, 62.87, 16.56, 12.94], [30.33, 83.08, 16.56, 12.94]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
-      <h3>AI Social Media Video Automation</h3>
-      <p>Independent project. Generates AI videos and publishes them to YouTube and Facebook twice daily.</p>
-      <div class="tags"><span>n8n</span><span>GPT-4.1</span><span>Veo 3.1</span><span>Vertex AI</span></div>
+      <h3>Fully Automated Short Videos</h3>
+      <p>Independent project.</p>
+      <div class="case"><div><h4>Problem</h4><p>Posting short videos regularly means repeatedly writing, producing and uploading them.</p></div><div><h4>Solution</h4><p>An n8n workflow that creates AI videos and posts them to YouTube and Facebook.</p></div><div><h4>Outcome</h4><p>Publishes twice daily with zero manual work.</p></div></div>
+      <details><summary>See how it works</summary><ol><li>GPT-4.1 writes a fresh prompt, title and caption.</li><li>Google’s Veo 3.1 generates an 8-second vertical video with audio.</li><li>The workflow polls until the video is ready.</li><li>It retries on errors or filtered content.</li><li>It publishes to both platforms automatically.</li></ol></details>
+      <div class="tags"><span>n8n</span><span>OpenRouter</span><span>Vertex AI</span><span>YouTube API</span><span>Facebook Graph API</span></div>
     </article>
     <article class="card">
       <a class="shot" href="chatbot-workflow.png" target="_blank" rel="noopener"><span class="stage"><img src="chatbot-workflow.png" alt="Diagram of the Facebook Messenger support chatbot workflow" loading="lazy"></span></a>
       <div class="demo" data-steps='[["Customer sends a message", [[1.88, 36.67, 13.75, 15.56]]], ["n8n receives it", [[20.62, 36.67, 13.75, 15.56]]], ["AI agent reads the question", [[41.88, 35.56, 16.25, 17.78]]], ["Agent uses its model, memory and knowledge base", [[16.25, 67.26, 15.0, 12.15], [33.75, 67.26, 15.0, 12.15], [51.25, 67.26, 15.0, 12.15]]], ["Reply is formatted", [[68.75, 67.26, 15.0, 12.15]]], ["Reply sent through Meta Graph API", [[64.38, 36.67, 13.75, 15.56]]], ["Customer gets the answer", [[84.38, 36.67, 13.75, 15.56]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
-      <h3>Customer Support AI Chatbot</h3>
-      <p>Independent project. A multilingual 24/7 chatbot using a Google Docs knowledge base, with human escalation for unanswered questions.</p>
-      <div class="tags"><span>n8n</span><span>Meta Graph API</span><span>OpenRouter</span></div>
+      <h3>AI Support Chatbot</h3>
+      <p>Independent project.</p>
+      <div class="case"><div><h4>Problem</h4><p>Customers ask questions at any hour, and the business owner can’t always reply.</p></div><div><h4>Solution</h4><p>A Facebook Messenger chatbot that answers only from a Google Docs knowledge base the owner edits, so it never invents prices, policies or details.</p></div><div><h4>Outcome</h4><p>Instant answers at any hour; the owner only handles what the bot can’t.</p></div></div>
+      <details><summary>See how it works</summary><ol><li>A customer sends a Messenger message.</li><li>n8n receives it and passes it to an LLM via OpenRouter.</li><li>The AI answers from the Google Docs knowledge base, in the customer’s language.</li><li>If the answer isn’t there, it replies politely and points to a human contact.</li><li>The reply is sent through the Meta Graph API.</li></ol></details>
+      <div class="tags"><span>Facebook Graph API</span><span>Facebook Page</span><span>n8n</span><span>LLM Prompt</span><span>Google Docs</span></div>
     </article>
   </div>
 </section>
