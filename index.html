@@ -137,7 +137,7 @@
     <p><strong>Lvrage Events, Training, and Business Solutions</strong> · January 2026</p>
     <ul>
       <li>Engineered an end-to-end n8n reporting pipeline that processes 100–500 procurement notices daily.</li>
-      <li>Combined a scheduled Python/Playwright scraper with filtering, duplicate and expiry detection, Google Sheets logging, and email and Slack summaries.</li>
+      <li>Scheduled an open-source Python/Playwright PhilGEPS scraper (by nathgsa) and added filtering, duplicate and expiry detection, Google Sheets logging, and email and Slack summaries.</li>
       <li>Turned a time-consuming manual process into a zero-touch daily briefing.</li>
     </ul>
   </div>
@@ -151,8 +151,10 @@
       <a class="shot" href="procurement-pipeline.png" target="_blank" rel="noopener"><span class="stage"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"></span></a>
       <div class="demo" data-steps='[["Daily job starts the scraper", [[2.41, 17.92, 15.52, 9.15]]], ["Python and Playwright collect notices", [[20.9, 17.92, 15.52, 9.15]]], ["Data is cleaned into a CSV", [[39.38, 17.92, 15.52, 9.15]]], ["n8n schedule runs", [[2.41, 36.59, 12.55, 9.15]]], ["CSV is downloaded", [[17.31, 36.59, 12.55, 9.15]]], ["CSV is read, one item per notice", [[32.21, 36.59, 12.55, 9.15]]], ["Filtered by keyword and area", [[47.1, 36.59, 12.55, 9.15]]], ["Expired and already-seen notices removed", [[62.0, 36.59, 12.55, 9.15]]], ["Routed by area", [[76.9, 36.59, 12.55, 9.15]]], ["Saved to Google Sheets and summarized", [[76.0, 65.06, 10.14, 9.28], [87.31, 65.06, 10.14, 9.28], [62.28, 65.06, 11.93, 9.28]]], ["Email and Slack reports sent", [[56.69, 83.74, 11.24, 7.75], [68.62, 83.74, 11.31, 7.75]]]]'><button class="btn" type="button">▶ Test workflow</button><span class="step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
       <h3>PhilGEPS Bid Monitoring System</h3>
-      <p>Client work at Lvrage. A daily automated briefing on procurement notices, with duplicates and expired items detected.</p>
-      <div class="tags"><span>n8n</span><span>Python</span><span>Playwright</span><span>Google Sheets</span><span>Slack</span></div>
+      <p>Client work at Lvrage. An automated n8n pipeline that tracks new bid opportunities on the Philippine government procurement portal and reports the relevant ones daily, handling roughly 100 to 500 notices per day.</p>
+      <p>A scheduled Python and Playwright scraper on a VPS collects the notices. n8n parses them, removes expired and duplicate entries, filters by keyword and area, logs results to Google Sheets and sends email and Slack summaries.</p>
+      <p><strong>Credits:</strong> scraping by the open-source PhilGEPS scraper by nathgsa. The n8n automation, filtering, reporting and scheduling are my own work.</p>
+      <div class="tags"><span>n8n</span><span>Python</span><span>SMTP</span><span>Google Sheets</span><span>Slack</span></div>
     </article>
     <article class="card">
       <a class="shot" href="video-automation.png" target="_blank" rel="noopener"><span class="stage"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"></span></a>
