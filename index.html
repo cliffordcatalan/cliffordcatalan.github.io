@@ -125,6 +125,41 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .lb-close { position:absolute; right:12px; top:10px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1.1rem; cursor:pointer; }
   .lb-close:hover { border-color:var(--accent); }
   .lb-box .demo { margin:14px 0 0; }
+  #chat-open { position:fixed; right:16px; bottom:14px; z-index:90; width:78px; height:78px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 6px 12px rgba(0,0,0,.4)); }
+  #chat-open[hidden] { display:none; }
+  #chat-open svg { display:block; width:100%; height:100%; animation:jbob 3s ease-in-out infinite; }
+  #chat-open:hover svg, #chat-open:focus-visible svg { animation:none; transform:rotate(-6deg) scale(1.1); transition:transform .2s; }
+  #chat-open:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:50%; }
+  @keyframes jbob { 50% { transform:translateY(-6px); } }
+  .j-eye { animation:jblink 4.5s infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes jblink { 0%,93%,100% { transform:scaleY(1); } 96% { transform:scaleY(.1); } }
+  .j-ant { animation:jglow 1.8s ease-in-out infinite; }
+  @keyframes jglow { 50% { opacity:.35; } }
+  #jcom-tip { position:fixed; right:100px; bottom:34px; z-index:90; max-width:calc(100vw - 130px); background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:14px; padding:9px 14px; font:600 .88rem system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3); text-align:left; }
+  #jcom-tip[hidden] { display:none; }
+  .ch-head .who { display:flex; align-items:center; gap:10px; }
+  .ch-head svg { width:40px; height:40px; animation:none; flex:none; }
+  @media (prefers-reduced-motion:reduce) { #chat-open svg, .j-eye, .j-ant { animation:none; } }
+  #chat { position:fixed; right:18px; bottom:18px; z-index:91; width:350px; max-width:calc(100vw - 32px); height:480px; max-height:calc(100vh - 36px); display:flex; flex-direction:column; background:var(--card); border:1px solid var(--accent); border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.45); overflow:hidden; }
+  #chat[hidden] { display:none; }
+  .ch-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); }
+  .ch-head b { display:block; } .ch-head small { color:var(--muted); }
+  .ch-x { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--text); cursor:pointer; }
+  #ch-log { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:86%; padding:9px 12px; border-radius:14px; line-height:1.5; font-size:.92rem; white-space:pre-line; }
+  .msg.bot { align-self:flex-start; background:var(--bg); border:1px solid var(--line); }
+  .msg.me { align-self:flex-end; background:var(--accent); color:#06231f; }
+  :root[data-theme="light"] .msg.me { color:#fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:16px; padding:5px 11px; font:600 .8rem system-ui,sans-serif; cursor:pointer; }
+  .chips button:hover { background:var(--accent); color:#06231f; }
+  .ch-form { display:flex; gap:8px; padding:10px; border-top:1px solid var(--line); }
+  .ch-form input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
+  .ch-form input:focus { outline:2px solid var(--accent); }
+  .ch-form button { border:0; border-radius:10px; padding:0 16px; background:var(--accent); color:#06231f; font-weight:700; cursor:pointer; }
+  :root[data-theme="light"] .ch-form button { color:#fff; }
+  .dots { letter-spacing:3px; color:var(--muted); }
+  @media (max-width:480px) { #chat { right:16px; left:16px; width:auto; max-width:none; bottom:16px; } }
 </style>
 </head>
 <body>
@@ -461,6 +496,181 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
       i += 1; timer = setTimeout(next, 900);
     })();
   });
+})();
+</script>
+<script>
+/* Booking: paste your Calendly or Google Calendar booking link between the quotes. JCOM then offers a "Book a call" button. */
+window.BOOKING_URL = '';
+/* AI chatbot: to connect one built in n8n, paste its webhook URL between the quotes. Leave empty to use the built-in answers. */
+window.CHAT_WEBHOOK = '';
+</script>
+<button id="chat-open" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat with JCOM">
+  <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+    <line x1="40" y1="9" x2="40" y2="19" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+    <circle class="j-ant" cx="40" cy="7" r="4.5" fill="var(--accent)"/>
+    <rect x="7" y="33" width="8" height="15" rx="4" fill="var(--accent)"/>
+    <rect x="65" y="33" width="8" height="15" rx="4" fill="var(--accent)"/>
+    <rect x="13" y="18" width="54" height="46" rx="15" fill="var(--accent)"/>
+    <rect x="19" y="24" width="42" height="33" rx="11" fill="#0b1830"/>
+    <ellipse class="j-eye" cx="31" cy="38" rx="4.6" ry="5.6" fill="#e9fffb"/>
+    <ellipse class="j-eye" cx="49" cy="38" rx="4.6" ry="5.6" fill="#e9fffb"/>
+    <path d="M32 48.5q8 6 16 0" stroke="#e9fffb" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <rect x="25" y="65" width="30" height="11" rx="5.5" fill="var(--accent)" opacity=".85"/>
+  </svg>
+</button>
+<button id="jcom-tip" type="button" hidden>Hi, I’m JCOM 👋 Ask me about Clifford’s work.</button>
+<div id="chat" role="dialog" aria-label="Chat assistant" hidden>
+  <div class="ch-head"><div class="who"><div><b>JCOM</b><small>Automated assistant</small></div></div><button class="ch-x" type="button" id="ch-close" aria-label="Close chat">✕</button></div>
+  <div id="ch-log" role="log" aria-live="polite"></div>
+  <form class="ch-form" id="ch-form"><input id="ch-in" type="text" maxlength="300" placeholder="Type your question…" aria-label="Your question" autocomplete="off"><button type="submit">Send</button></form>
+</div>
+<script>
+(function () {
+  var open = document.getElementById('chat-open'), tip = document.getElementById('jcom-tip'), box = document.getElementById('chat');
+  var log = document.getElementById('ch-log'), form = document.getElementById('ch-form'), input = document.getElementById('ch-in');
+  var started = false, sid = Math.random().toString(36).slice(2), chunks = null, df = {};
+  var FORM = [['Send an inquiry', '#inquiry']];
+  var STOP = ('the and for are you your with what that this have has how can does about from they them there their will would could should into out our any all not but who why when where which was were been being tell please want know like need get use used using also than then just more some most very much many clifford site website outcome result problem solution credit project give achieve achieved').split(' ');
+  document.querySelector('.ch-head .who').insertBefore(open.querySelector('svg').cloneNode(true), document.querySelector('.ch-head .who').firstChild);
+
+  function topicsList() { var t = ['Services', 'Projects', 'Tools', 'Experience', 'Contact']; if (window.BOOKING_URL) t.push('Book a call'); return t; }
+  function booking() {
+    return window.BOOKING_URL
+      ? { a: 'You can book a call with Clifford here.', go: [['Book a call', window.BOOKING_URL]] }
+      : { a: 'Online booking isn’t available on this site yet. Please send an inquiry and Clifford will get back to you.', go: FORM };
+  }
+  var FAQ = [
+    [/^(hi|hello|hey|good (morning|afternoon|evening))\b/, 'Hi! I’m JCOM. I can tell you about Clifford’s services, projects, tools and how to get in touch. What would you like to know?'],
+    [/who (are|is) you|your name|jcom|are you (a )?(bot|ai|real|human|robot|person)/, 'I’m JCOM, an automated assistant on Clifford’s portfolio. I answer from the information on this site. I’m not a live person, so for anything else please send an inquiry and Clifford will reply himself.', FORM],
+    [/book|schedul|appointment|meeting|consult|calendar|calendly|\bcall\b/, booking],
+    [/outcome|result|problem|solution|credit|achiev/, function (q) { return search(q); }],
+    [/pric|cost|rate|quote|how much|budget|fee|charge|afford/, 'Pricing depends on what needs to be automated. Tell Clifford about your task through the inquiry form and he can reply with a proposal.', FORM],
+    [/philgeps|procurement|bid|tender/, 'PhilGEPS Bid Monitoring System (client work at Lvrage): an n8n pipeline that tracks new bid opportunities on the Philippine procurement portal and reports the relevant ones daily, roughly 100 to 500 notices per day. Scraping uses the open-source PhilGEPS scraper by nathgsa; the n8n automation, filtering, reporting and scheduling are Clifford’s own work.', [['See the projects', '#works']]],
+    [/video|youtube|veo|social media/, 'Fully Automated Short Videos: an n8n workflow that creates AI videos and posts them to YouTube and Facebook twice daily. GPT-4.1 writes the prompt, title and caption, Veo 3.1 generates the video, and it retries on errors or filtered content.', [['See the projects', '#works']]],
+    [/chatbot|chat bot|messenger|support bot|customer support/, 'AI Support Chatbot: a Facebook Messenger bot that answers only from a Google Docs knowledge base the business owner edits. If the answer isn’t there, it replies politely and points to a human contact. Built with n8n, Meta Graph API, Google Docs and an LLM via OpenRouter.', [['See the projects', '#works']]],
+    [/how (do|does) (you|clifford) work|work together|your process|approach|hand ?over|steps/, 'How we work together:\n1. Discuss: the task that takes up your time and the result you want.\n2. Plan: map the current process and propose a workflow.\n3. Build: build the automation and connect your tools.\n4. Test: check it with sample data and fix problems.\n5. Hand over: show you how it works and agree on monitoring.', [['See the process', '#process']]],
+    [/project|portfolio|work sample|example|previous work|built/, 'There are three projects:\n• PhilGEPS Bid Monitoring System\n• Fully Automated Short Videos\n• AI Support Chatbot\nAsk about any of them, or open the Previous Works section.', [['Open Previous Works', '#works']]],
+    [/ai agent|llm|prompt engineering/, 'AI Agents and Chatbots: chatbot development, LLM integration and prompt engineering.', [['See services', '#services']]],
+    [/scrap|playwright|data collection/, 'Python and Web Scraping: automated collection and processing of data, using Python and Playwright.', [['See services', '#services']]],
+    [/crm|google sheets|spreadsheet|reporting|document workflow|email workflow|business system/, 'Business Systems: CRM, email and document workflows, plus Google Sheets automation and reporting.', [['See services', '#services']]],
+    [/virtual assist|data entry|e-?commerce|product management|research/, 'Virtual Assistance: hands-on support for daily operations, including data research, entry and organization, and e-commerce product management.', [['See services', '#services']]],
+    [/deploy|vps|monitor|notification/, 'Deployment and Monitoring: keeping automations running with VPS deployment and monitoring, and Slack and email notifications.', [['See services', '#services']]],
+    [/workflow automation|process automation|automate|webhook|integration/, 'Workflow Automation: business process automation with n8n, Make.com and Zapier, including workflow design, API integrations and webhooks.', [['See services', '#services']]],
+    [/service|offer|what (do|can) you|help (me|with)|speciali[sz]/, 'Clifford offers:\n• Workflow automation (n8n, Make.com, Zapier)\n• AI agents and chatbots\n• Python and web scraping\n• Business systems (CRM, email, documents, Google Sheets)\n• Virtual assistance\n• Deployment and monitoring', [['See services', '#services']]],
+    [/tool|tech|stack|n8n|make\.com|zapier|python|openrouter|vertex|api|slack|google|smtp/, 'Tools: n8n, Make.com, Zapier, Python, Playwright, OpenRouter, Vertex AI, Google Workspace, Meta Graph API, YouTube API, Slack and SMTP.', [['See the tools', '#tools']]],
+    [/experience|background|job|career|lvrage|employ|work history/, 'Clifford is an AI Automation Specialist at Lvrage Events, Training, and Business Solutions (since January 2026), where he built the PhilGEPS bid monitoring pipeline. He also builds independent automation projects.', [['See experience', '#experience']]],
+    [/testimonial|review|feedback|client say|recommend/, 'Luwee, CEO of Lvrage Events, Training, and Business Solutions, says the PhilGEPS system saves them time and works reliably.', [['See testimonials', '#testimonials']]],
+    [/where|location|based|country|philippines|time ?zone/, 'Clifford is based in Nueva Ecija, Philippines. For availability and working hours, please send an inquiry.', FORM],
+    [/resume|\bcv\b/, 'A downloadable resume isn’t on the site yet. Ask for it through the inquiry form or by email.', FORM],
+    [/game|play|profit rescue/, 'Profit Rescue is a small game on this page: tap the red tasks to automate them before manual work drains your budget.', [['Go to the game', '#game']]],
+    [/dark|light mode|theme/, 'Use the Light/Dark button in the menu at the top to switch the theme.'],
+    [/contact|email|reach|hire|phone|whatsapp|linkedin|talk|message/, 'You can email Catalan.cliffordpas@gmail.com, message Clifford on LinkedIn, or use the inquiry form on this page.', [['Send an inquiry', '#inquiry'], ['LinkedIn', 'https://www.linkedin.com/in/catalancliffordpas/']]],
+    [/thank|thanks|great|awesome|cool|bye/, 'You’re welcome! If you’d like to work together, the inquiry form is the quickest way.', FORM]
+  ];
+
+  function tokens(t) {
+    var o = {}; (t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ')).forEach(function (w) {
+      if (w.length > 4 && w.charAt(w.length - 1) === 's') w = w.slice(0, -1);
+      if (w.length < 3 || STOP.indexOf(w) > -1) return;
+      o[w] = 1;
+    });
+    return o;
+  }
+  function build() {
+    var out = [];
+    function add(title, text, link) {
+      text = (text || '').replace(/\s+/g, ' ').trim(); if (!text) return;
+      var set = tokens(title + ' ' + text); out.push({ title: title, text: text, link: link, set: set });
+      Object.keys(set).forEach(function (k) { df[k] = (df[k] || 0) + 1; });
+    }
+    function txt(list) { return Array.prototype.map.call(list, function (n) { return n.textContent; }).join(' '); }
+    document.querySelectorAll('#services .card').forEach(function (c) { add(c.querySelector('h3').textContent, txt(c.querySelectorAll('p')), '#services'); });
+    document.querySelectorAll('#works article').forEach(function (a) {
+      var t = a.querySelector('h3').textContent, p = [a.querySelector('.body p').textContent];
+      a.querySelectorAll('.case > div').forEach(function (d) { p.push(d.querySelector('h4').textContent + ': ' + d.querySelector('p').textContent); });
+      p.push('Outcome: ' + a.dataset.outcome); if (a.dataset.credit) p.push('Credits: ' + a.dataset.credit);
+      add(t, p.join(' '), '#works');
+      try { add(t + ' (how it works)', JSON.parse(a.dataset.how).join(' '), '#works'); } catch (e) {}
+    });
+    document.querySelectorAll('#experience .card').forEach(function (c) { add('Work experience', txt(c.querySelectorAll('h3, p, li')), '#experience'); });
+    document.querySelectorAll('#process li').forEach(function (c) { add('How we work together', c.textContent, '#process'); });
+    document.querySelectorAll('#testimonials figure').forEach(function (c) { add('Testimonial', c.textContent, '#testimonials'); });
+    return out;
+  }
+  function search(q) {
+    if (!chunks) chunks = build();
+    var qs = Object.keys(tokens(q)), best = null, bs = 0;
+    chunks.forEach(function (c) {
+      var hits = 0, rare = 0;
+      qs.forEach(function (w) { if (c.set[w]) { hits++; if (w.length >= 5 && df[w] <= 2) rare++; } });
+      var ok = hits >= 2 || rare >= 1, sc = hits + rare;
+      if (ok && sc > bs) { bs = sc; best = c; }
+    });
+    if (!best) return null;
+    var t = best.title + ': ' + best.text; if (t.length > 420) t = t.slice(0, 417).replace(/\s+\S*$/, '') + '…';
+    return { a: 'From the site:\n' + t, go: [['See that section', best.link]] };
+  }
+  function local(q) {
+    var t = q.toLowerCase();
+    for (var i = 0; i < FAQ.length; i++) if (FAQ[i][0].test(t)) { var r = typeof FAQ[i][1] === 'function' ? FAQ[i][1](q) : { a: FAQ[i][1], go: FAQ[i][2] }; if (r) return r; }
+    return search(q) || { a: 'I can only answer from the information on this site, and I couldn’t find that. Please send an inquiry and Clifford will reply himself.', go: FORM };
+  }
+
+  function scroll() { log.scrollTop = log.scrollHeight; }
+  function say(text, who, links) {
+    var m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text;
+    if (links && links.length) {
+      var c = document.createElement('div'); c.className = 'chips'; c.style.marginTop = '8px';
+      links.forEach(function (l) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = l[0];
+        b.addEventListener('click', function () {
+          if (/^https?:/.test(l[1])) window.open(l[1], '_blank', 'noopener');
+          else { hide(true); location.hash = l[1]; }
+        });
+        c.appendChild(b);
+      });
+      m.appendChild(c);
+    }
+    log.appendChild(m); scroll(); return m;
+  }
+  function topics() {
+    var c = document.createElement('div'); c.className = 'chips';
+    topicsList().forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { ask(t); }); c.appendChild(b); });
+    log.appendChild(c); scroll();
+  }
+  function ask(q) {
+    q = q.trim(); if (!q) return;
+    say(q, 'me'); input.value = '';
+    var wait = say('…', 'bot'); wait.classList.add('dots');
+    function done(r) { wait.remove(); say(r.a, 'bot', r.go); topics(); }
+    var url = window.CHAT_WEBHOOK;
+    if (url) {
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 15000);
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q, sessionId: sid }), signal: ctl.signal })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { clearTimeout(to); var t = d && (d.reply || d.output || d.text); if (!t) throw 0; done({ a: String(t) }); })
+        .catch(function () { clearTimeout(to); done(local(q)); });
+    } else setTimeout(function () { done(local(q)); }, 450);
+  }
+  function show() {
+    tip.hidden = true; box.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
+    if (!started) {
+      started = true;
+      say('Hi! I’m JCOM, Clifford’s automated assistant. I answer from the information on this site, and if I can’t, I’ll point you to the inquiry form. What would you like to know?', 'bot'); topics();
+    }
+    input.focus();
+  }
+  function hide(skipFocus) { box.hidden = true; open.hidden = false; open.setAttribute('aria-expanded', 'false'); if (skipFocus !== true) open.focus(); }
+  open.addEventListener('click', show); tip.addEventListener('click', show);
+  document.getElementById('ch-close').addEventListener('click', function () { hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden && document.getElementById('lightbox').hidden) hide(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+  var seen = false; try { seen = sessionStorage.getItem('jcomTip') === '1'; } catch (e) {}
+  if (!seen) setTimeout(function () {
+    if (!box.hidden) return;
+    tip.hidden = false; try { sessionStorage.setItem('jcomTip', '1'); } catch (e) {}
+    setTimeout(function () { tip.hidden = true; }, 9000);
+  }, 2500);
 })();
 </script>
 </body>
