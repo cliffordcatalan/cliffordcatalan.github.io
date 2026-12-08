@@ -518,11 +518,11 @@ window.CHAT_WEBHOOK = '';
     <rect x="25" y="65" width="30" height="11" rx="5.5" fill="var(--accent)" opacity=".85"/>
   </svg>
 </button>
-<button id="jcom-tip" type="button" hidden>Hi, I’m JCOM 👋 Ask me about Clifford’s work.</button>
+<button id="jcom-tip" type="button" hidden>Hi, I’m JCOM 👋 Ask me about our work.</button>
 <div id="chat" role="dialog" aria-label="Chat assistant" hidden>
   <div class="ch-head"><div class="who"><div><b>JCOM</b><small>Automated assistant</small></div></div><button class="ch-x" type="button" id="ch-close" aria-label="Close chat">✕</button></div>
   <div id="ch-log" role="log" aria-live="polite"></div>
-  <form class="ch-form" id="ch-form"><input id="ch-in" type="text" maxlength="300" placeholder="Type your question…" aria-label="Your question" autocomplete="off"><button type="submit">Send</button></form>
+  <form class="ch-form" id="ch-form"><input id="ch-in" type="text" maxlength="300" placeholder="Ask about our services…" aria-label="Your question" autocomplete="off"><button type="submit">Send</button></form>
 </div>
 <script>
 (function () {
@@ -533,19 +533,18 @@ window.CHAT_WEBHOOK = '';
   var STOP = ('the and for are you your with what that this have has how can does about from they them there their will would could should into out our any all not but who why when where which was were been being tell please want know like need get use used using also than then just more some most very much many clifford site website outcome result problem solution credit project give achieve achieved').split(' ');
   document.querySelector('.ch-head .who').insertBefore(open.querySelector('svg').cloneNode(true), document.querySelector('.ch-head .who').firstChild);
 
-  function topicsList() { var t = ['Services', 'Projects', 'Tools', 'Experience', 'Contact']; if (window.BOOKING_URL) t.push('Book a call'); return t; }
   function booking() {
     return window.BOOKING_URL
-      ? { a: 'You can book a call with Clifford here.', go: [['Book a call', window.BOOKING_URL]] }
-      : { a: 'Online booking isn’t available on this site yet. Please send an inquiry and Clifford will get back to you.', go: FORM };
+      ? { a: 'You can book a call with us here.', go: [['Book a call', window.BOOKING_URL]] }
+      : { a: 'Online booking isn’t available on this site yet. Please send an inquiry and we’ll get back to you.', go: FORM };
   }
   var FAQ = [
-    [/^(hi|hello|hey|good (morning|afternoon|evening))\b/, 'Hi! I’m JCOM. I can tell you about Clifford’s services, projects, tools and how to get in touch. What would you like to know?'],
-    [/who (are|is) you|your name|jcom|are you (a )?(bot|ai|real|human|robot|person)/, 'I’m JCOM, an automated assistant on Clifford’s portfolio. I answer from the information on this site. I’m not a live person, so for anything else please send an inquiry and Clifford will reply himself.', FORM],
+    [/^(hi|hello|hey|good (morning|afternoon|evening))\b/, 'Hi! I’m JCOM. I can tell you about our services, projects, tools and how to get in touch. What would you like to know?'],
+    [/who (are|is) you|your name|jcom|are you (a )?(bot|ai|real|human|robot|person)/, 'I’m JCOM, the automated assistant on this site. I answer from the information here. I’m not a live person, so for anything else please send an inquiry and we’ll reply ourselves.', FORM],
     [/book|schedul|appointment|meeting|consult|calendar|calendly|\bcall\b/, booking],
     [/outcome|result|problem|solution|credit|achiev/, function (q) { return search(q); }],
-    [/pric|cost|rate|quote|how much|budget|fee|charge|afford/, 'Pricing depends on what needs to be automated. Tell Clifford about your task through the inquiry form and he can reply with a proposal.', FORM],
-    [/philgeps|procurement|bid|tender/, 'PhilGEPS Bid Monitoring System (client work at Lvrage): an n8n pipeline that tracks new bid opportunities on the Philippine procurement portal and reports the relevant ones daily, roughly 100 to 500 notices per day. Scraping uses the open-source PhilGEPS scraper by nathgsa; the n8n automation, filtering, reporting and scheduling are Clifford’s own work.', [['See the projects', '#works']]],
+    [/pric|cost|rate|quote|how much|budget|fee|charge|afford/, 'Pricing depends on what needs to be automated. Tell us about your task through the inquiry form and we’ll reply with a proposal.', FORM],
+    [/philgeps|procurement|bid|tender/, 'PhilGEPS Bid Monitoring System (client work at Lvrage): an n8n pipeline that tracks new bid opportunities on the Philippine procurement portal and reports the relevant ones daily, roughly 100 to 500 notices per day. Scraping uses the open-source PhilGEPS scraper by nathgsa; the n8n automation, filtering, reporting and scheduling are our own work.', [['See the projects', '#works']]],
     [/video|youtube|veo|social media/, 'Fully Automated Short Videos: an n8n workflow that creates AI videos and posts them to YouTube and Facebook twice daily. GPT-4.1 writes the prompt, title and caption, Veo 3.1 generates the video, and it retries on errors or filtered content.', [['See the projects', '#works']]],
     [/chatbot|chat bot|messenger|support bot|customer support/, 'AI Support Chatbot: a Facebook Messenger bot that answers only from a Google Docs knowledge base the business owner edits. If the answer isn’t there, it replies politely and points to a human contact. Built with n8n, Meta Graph API, Google Docs and an LLM via OpenRouter.', [['See the projects', '#works']]],
     [/how (do|does) (you|clifford) work|work together|your process|approach|hand ?over|steps/, 'How we work together:\n1. Discuss: the task that takes up your time and the result you want.\n2. Plan: map the current process and propose a workflow.\n3. Build: build the automation and connect your tools.\n4. Test: check it with sample data and fix problems.\n5. Hand over: show you how it works and agree on monitoring.', [['See the process', '#process']]],
@@ -556,15 +555,15 @@ window.CHAT_WEBHOOK = '';
     [/virtual assist|data entry|e-?commerce|product management|research/, 'Virtual Assistance: hands-on support for daily operations, including data research, entry and organization, and e-commerce product management.', [['See services', '#services']]],
     [/deploy|vps|monitor|notification/, 'Deployment and Monitoring: keeping automations running with VPS deployment and monitoring, and Slack and email notifications.', [['See services', '#services']]],
     [/workflow automation|process automation|automate|webhook|integration/, 'Workflow Automation: business process automation with n8n, Make.com and Zapier, including workflow design, API integrations and webhooks.', [['See services', '#services']]],
-    [/service|offer|what (do|can) you|help (me|with)|speciali[sz]/, 'Clifford offers:\n• Workflow automation (n8n, Make.com, Zapier)\n• AI agents and chatbots\n• Python and web scraping\n• Business systems (CRM, email, documents, Google Sheets)\n• Virtual assistance\n• Deployment and monitoring', [['See services', '#services']]],
+    [/service|offer|what (do|can) you|help (me|with)|speciali[sz]/, 'We offer:\n• Workflow automation (n8n, Make.com, Zapier)\n• AI agents and chatbots\n• Python and web scraping\n• Business systems (CRM, email, documents, Google Sheets)\n• Virtual assistance\n• Deployment and monitoring', [['See services', '#services']]],
     [/tool|tech|stack|n8n|make\.com|zapier|python|openrouter|vertex|api|slack|google|smtp/, 'Tools: n8n, Make.com, Zapier, Python, Playwright, OpenRouter, Vertex AI, Google Workspace, Meta Graph API, YouTube API, Slack and SMTP.', [['See the tools', '#tools']]],
-    [/experience|background|job|career|lvrage|employ|work history/, 'Clifford is an AI Automation Specialist at Lvrage Events, Training, and Business Solutions (since January 2026), where he built the PhilGEPS bid monitoring pipeline. He also builds independent automation projects.', [['See experience', '#experience']]],
-    [/testimonial|review|feedback|client say|recommend/, 'Luwee, CEO of Lvrage Events, Training, and Business Solutions, says the PhilGEPS system saves them time and works reliably.', [['See testimonials', '#testimonials']]],
-    [/where|location|based|country|philippines|time ?zone/, 'Clifford is based in Nueva Ecija, Philippines. For availability and working hours, please send an inquiry.', FORM],
+    [/experience|background|job|career|lvrage|employ|work history/, 'Our current role is AI Automation Specialist at Lvrage Events, Training, and Business Solutions (since January 2026), where we built the PhilGEPS bid monitoring pipeline. We also build independent automation projects.', [['See experience', '#experience']]],
+    [/testimonial|review|feedback|client say|recommend/, 'Luwee, CEO of Lvrage Events, Training, and Business Solutions, says the PhilGEPS system we built saves them time and works reliably.', [['See testimonials', '#testimonials']]],
+    [/where|location|based|country|philippines|time ?zone/, 'We’re based in Nueva Ecija, Philippines. For availability and working hours, please send an inquiry.', FORM],
     [/resume|\bcv\b/, 'A downloadable resume isn’t on the site yet. Ask for it through the inquiry form or by email.', FORM],
     [/game|play|profit rescue/, 'Profit Rescue is a small game on this page: tap the red tasks to automate them before manual work drains your budget.', [['Go to the game', '#game']]],
     [/dark|light mode|theme/, 'Use the Light/Dark button in the menu at the top to switch the theme.'],
-    [/contact|email|reach|hire|phone|whatsapp|linkedin|talk|message/, 'You can email Catalan.cliffordpas@gmail.com, message Clifford on LinkedIn, or use the inquiry form on this page.', [['Send an inquiry', '#inquiry'], ['LinkedIn', 'https://www.linkedin.com/in/catalancliffordpas/']]],
+    [/contact|email|reach|hire|phone|whatsapp|linkedin|talk|message/, 'You can email us, message us on LinkedIn, or use the inquiry form on this page.', [['Email us', 'mailto:Catalan.cliffordpas@gmail.com'], ['Send an inquiry', '#inquiry'], ['LinkedIn', 'https://www.linkedin.com/in/catalancliffordpas/']]],
     [/thank|thanks|great|awesome|cool|bye/, 'You’re welcome! If you’d like to work together, the inquiry form is the quickest way.', FORM]
   ];
 
@@ -594,7 +593,6 @@ window.CHAT_WEBHOOK = '';
     });
     document.querySelectorAll('#experience .card').forEach(function (c) { add('Work experience', txt(c.querySelectorAll('h3, p, li')), '#experience'); });
     document.querySelectorAll('#process li').forEach(function (c) { add('How we work together', c.textContent, '#process'); });
-    document.querySelectorAll('#testimonials figure').forEach(function (c) { add('Testimonial', c.textContent, '#testimonials'); });
     return out;
   }
   function search(q) {
@@ -608,12 +606,13 @@ window.CHAT_WEBHOOK = '';
     });
     if (!best) return null;
     var t = best.title + ': ' + best.text; if (t.length > 420) t = t.slice(0, 417).replace(/\s+\S*$/, '') + '…';
+    t = t.replace(/Clifford’s/g, 'our').replace(/\bClifford\b/g, 'we').replace(/\bmy own work\b/g, 'our own work');
     return { a: 'From the site:\n' + t, go: [['See that section', best.link]] };
   }
   function local(q) {
     var t = q.toLowerCase();
     for (var i = 0; i < FAQ.length; i++) if (FAQ[i][0].test(t)) { var r = typeof FAQ[i][1] === 'function' ? FAQ[i][1](q) : { a: FAQ[i][1], go: FAQ[i][2] }; if (r) return r; }
-    return search(q) || { a: 'I can only answer from the information on this site, and I couldn’t find that. Please send an inquiry and Clifford will reply himself.', go: FORM };
+    return search(q) || { a: 'I can only answer from the information on this site, and I couldn’t find that. Please send an inquiry and we’ll reply personally.', go: FORM };
   }
 
   function scroll() { log.scrollTop = log.scrollHeight; }
@@ -624,7 +623,8 @@ window.CHAT_WEBHOOK = '';
       links.forEach(function (l) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = l[0];
         b.addEventListener('click', function () {
-          if (/^https?:/.test(l[1])) window.open(l[1], '_blank', 'noopener');
+          if (/^mailto:/.test(l[1])) window.location.href = l[1];
+          else if (/^https?:/.test(l[1])) window.open(l[1], '_blank', 'noopener');
           else { hide(true); location.hash = l[1]; }
         });
         c.appendChild(b);
@@ -633,16 +633,11 @@ window.CHAT_WEBHOOK = '';
     }
     log.appendChild(m); scroll(); return m;
   }
-  function topics() {
-    var c = document.createElement('div'); c.className = 'chips';
-    topicsList().forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { ask(t); }); c.appendChild(b); });
-    log.appendChild(c); scroll();
-  }
   function ask(q) {
     q = q.trim(); if (!q) return;
     say(q, 'me'); input.value = '';
     var wait = say('…', 'bot'); wait.classList.add('dots');
-    function done(r) { wait.remove(); say(r.a, 'bot', r.go); topics(); }
+    function done(r) { wait.remove(); say(r.a, 'bot', r.go); }
     var url = window.CHAT_WEBHOOK;
     if (url) {
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 15000);
@@ -656,7 +651,7 @@ window.CHAT_WEBHOOK = '';
     tip.hidden = true; box.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
     if (!started) {
       started = true;
-      say('Hi! I’m JCOM, Clifford’s automated assistant. I answer from the information on this site, and if I can’t, I’ll point you to the inquiry form. What would you like to know?', 'bot'); topics();
+      say('Hi! I’m JCOM, your automated assistant here. I answer from the information on this site, and if I can’t, I’ll point you to the inquiry form. Try asking about our services, projects, tools or pricing.', 'bot');
     }
     input.focus();
   }
