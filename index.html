@@ -103,13 +103,19 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   @keyframes pulse-light { 50% { color:var(--accent); text-shadow:0 0 10px rgba(8,118,106,.45); } }
   #bg { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
   .works .card { display:grid; grid-template-columns:minmax(220px,340px) 1fr; column-gap:28px; align-items:start; }
-  .works .card > * { grid-column:2; }
-  .works .card > .shot { grid-column:1; grid-row:1 / span 12; }
+  .works .card .media { grid-column:1; grid-row:1; }
+  .works .card .body { grid-column:2; grid-row:1; }
+  .works .card .more { grid-column:1 / -1; grid-row:2; margin-top:16px; }
+  .media .how { width:100%; margin:12px 0 0; text-align:center; cursor:pointer; border:0; font:inherit; font-weight:700; }
+  .outcome { border-left:3px solid var(--accent); padding-left:12px; margin-bottom:12px; }
+  .outcome h4 { color:var(--accent); }
+  .lb-out { margin:16px 0 0; } #lb-credit { margin-top:14px; color:var(--muted); }
+  .lb-how { margin-top:18px; } .lb-how h4 { color:var(--accent); margin-bottom:6px; } .lb-how ol { padding-left:22px; color:var(--muted); } .lb-how li { margin-bottom:4px; }
   .shot { position:relative; display:block; width:100%; padding:6px; border:2px solid var(--line); border-radius:10px; background:#fff; cursor:zoom-in; transition:border-color .2s, box-shadow .2s, transform .2s; }
   .shot img { display:block; width:100%; height:auto; }
   .shot .zoom { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background:rgba(11,18,32,.88); color:#e6ecf5; font:600 .8rem system-ui,sans-serif; padding:5px 12px; border-radius:20px; white-space:nowrap; }
   .shot:hover, .shot:focus-visible { border-color:var(--accent); box-shadow:0 0 18px rgba(56,217,192,.45); transform:translateY(-3px); }
-  @media (max-width:760px) { .works .card { display:block; } .works .card > .shot { margin-bottom:16px; } }
+  @media (max-width:760px) { .works .card { display:block; } .works .card .media { margin-bottom:16px; } }
   .lb { position:fixed; inset:0; z-index:100; background:rgba(5,9,18,.82); display:flex; align-items:center; justify-content:center; padding:2vh 2vw; }
   .lb[hidden] { display:none; }
   .lb-box { position:relative; width:min(1500px,96vw); max-height:96vh; overflow:auto; background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:18px 20px 20px; }
@@ -183,32 +189,28 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 
 <section id="works">
   <h2>Previous Works</h2>
-  <p class="hint">Click a diagram to enlarge it, then press Test workflow to watch a simulated run.</p>
+  <p class="hint">Click a diagram or “See how it works” to see the outcome, the steps and a simulated run.</p>
   <div class="works">
-    <article class="card">
-      <button type="button" class="shot" data-full="procurement-pipeline.png" data-steps='[["Daily job starts the scraper", [[2.41, 17.92, 15.52, 9.15]]], ["Python and Playwright collect notices", [[20.9, 17.92, 15.52, 9.15]]], ["Data is cleaned into a CSV", [[39.38, 17.92, 15.52, 9.15]]], ["n8n schedule runs", [[2.41, 36.59, 12.55, 9.15]]], ["CSV is downloaded", [[17.31, 36.59, 12.55, 9.15]]], ["CSV is read, one item per notice", [[32.21, 36.59, 12.55, 9.15]]], ["Filtered by keyword and area", [[47.1, 36.59, 12.55, 9.15]]], ["Expired and already-seen notices removed", [[62.0, 36.59, 12.55, 9.15]]], ["Routed by area", [[76.9, 36.59, 12.55, 9.15]]], ["Saved to Google Sheets and summarized", [[76.0, 65.06, 10.14, 9.28], [87.31, 65.06, 10.14, 9.28], [62.28, 65.06, 11.93, 9.28]]], ["Email and Slack reports sent", [[56.69, 83.74, 11.24, 7.75], [68.62, 83.74, 11.31, 7.75]]]]' aria-label="Enlarge diagram: Diagram of the procurement notice scraping and reporting pipeline"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
-      <h3>PhilGEPS Bid Monitoring System</h3>
-      <p>Client work at Lvrage.</p>
-      <div class="case"><div><h4>Problem</h4><p>Tracking new bid opportunities on the Philippine government procurement portal was a time-consuming manual process.</p></div><div><h4>Solution</h4><p>An automated n8n pipeline that tracks new opportunities and reports the relevant ones daily.</p></div><div><h4>Outcome</h4><p>Handles roughly 100 to 500 notices per day, with email and Slack summaries.</p></div></div>
-      <details><summary>See how it works</summary><ol><li>A scheduled Python and Playwright scraper on a VPS collects the notices.</li><li>n8n parses them and removes expired and duplicate entries.</li><li>Notices are filtered by keyword and area.</li><li>Results are logged to Google Sheets.</li><li>Email and Slack summaries are sent.</li></ol></details>
-      <p><strong>Credits:</strong> scraping by the open-source PhilGEPS scraper by nathgsa. The n8n automation, filtering, reporting and scheduling are my own work.</p>
-      <div class="tags"><span>n8n</span><span>Python</span><span>SMTP</span><span>Google Sheets</span><span>Slack</span></div>
+    <article class="card" data-outcome="Handles roughly 100 to 500 notices per day, with email and Slack summaries." data-credit="scraping by the open-source PhilGEPS scraper by nathgsa. The n8n automation, filtering, reporting and scheduling are my own work." data-full="procurement-pipeline.png" data-alt="Diagram of the procurement notice scraping and reporting pipeline" data-steps='[["Daily job starts the scraper", [[2.41, 17.92, 15.52, 9.15]]], ["Python and Playwright collect notices", [[20.9, 17.92, 15.52, 9.15]]], ["Data is cleaned into a CSV", [[39.38, 17.92, 15.52, 9.15]]], ["n8n schedule runs", [[2.41, 36.59, 12.55, 9.15]]], ["CSV is downloaded", [[17.31, 36.59, 12.55, 9.15]]], ["CSV is read, one item per notice", [[32.21, 36.59, 12.55, 9.15]]], ["Filtered by keyword and area", [[47.1, 36.59, 12.55, 9.15]]], ["Expired and already-seen notices removed", [[62.0, 36.59, 12.55, 9.15]]], ["Routed by area", [[76.9, 36.59, 12.55, 9.15]]], ["Saved to Google Sheets and summarized", [[76.0, 65.06, 10.14, 9.28], [87.31, 65.06, 10.14, 9.28], [62.28, 65.06, 11.93, 9.28]]], ["Email and Slack reports sent", [[56.69, 83.74, 11.24, 7.75], [68.62, 83.74, 11.31, 7.75]]]]' data-how='["A scheduled Python and Playwright scraper on a VPS collects the notices.", "n8n parses them and removes expired and duplicate entries.", "Notices are filtered by keyword and area.", "Results are logged to Google Sheets.", "Email and Slack summaries are sent."]'>
+      <div class="media"><button type="button" class="shot" aria-label="Enlarge diagram: Diagram of the procurement notice scraping and reporting pipeline"><img src="procurement-pipeline.png" alt="Diagram of the procurement notice scraping and reporting pipeline" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
+      <button type="button" class="btn how">▶ See how it works</button></div>
+      <div class="body"><h3>PhilGEPS Bid Monitoring System</h3><p>Client work at Lvrage.</p>
+      <div class="case"><div><h4>Problem</h4><p>Tracking new bid opportunities on the Philippine government procurement portal was a time-consuming manual process.</p></div><div><h4>Solution</h4><p>An automated n8n pipeline that tracks new opportunities and reports the relevant ones daily.</p></div></div></div>
+      <div class="more"><div class="tags"><span>n8n</span><span>Python</span><span>SMTP</span><span>Google Sheets</span><span>Slack</span></div></div>
     </article>
-    <article class="card">
-      <button type="button" class="shot" data-full="video-automation.png" data-steps='[["Schedule starts the run", [[2.71, 14.02, 16.56, 12.94]]], ["AI writes the video prompt", [[22.21, 14.02, 16.56, 12.94]]], ["Request is signed", [[41.72, 14.02, 16.56, 12.94]]], ["Access token received", [[61.23, 14.02, 16.56, 12.94]]], ["Video generation starts", [[80.73, 14.02, 16.56, 12.94]]], ["Waiting for the video", [[80.73, 43.53, 16.56, 12.94]]], ["Checking its status", [[61.23, 43.53, 16.56, 12.94]]], ["Video is done", [[41.72, 43.53, 16.56, 12.94]]], ["Content check passed", [[22.21, 43.53, 16.56, 12.94]]], ["No API errors", [[2.71, 43.53, 16.56, 12.94]]], ["Converted to a video file", [[2.71, 73.04, 16.56, 12.94]]], ["Posted to YouTube and Facebook", [[30.33, 62.87, 16.56, 12.94], [30.33, 83.08, 16.56, 12.94]]]]' aria-label="Enlarge diagram: Diagram of the AI video generation and publishing workflow"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
-      <h3>Fully Automated Short Videos</h3>
-      <p>Independent project.</p>
-      <div class="case"><div><h4>Problem</h4><p>Posting short videos regularly means repeatedly writing, producing and uploading them.</p></div><div><h4>Solution</h4><p>An n8n workflow that creates AI videos and posts them to YouTube and Facebook.</p></div><div><h4>Outcome</h4><p>Publishes twice daily with zero manual work.</p></div></div>
-      <details><summary>See how it works</summary><ol><li>GPT-4.1 writes a fresh prompt, title and caption.</li><li>Google’s Veo 3.1 generates an 8-second vertical video with audio.</li><li>The workflow polls until the video is ready.</li><li>It retries on errors or filtered content.</li><li>It publishes to both platforms automatically.</li></ol></details>
-      <div class="tags"><span>n8n</span><span>OpenRouter</span><span>Vertex AI</span><span>YouTube API</span><span>Facebook Graph API</span></div>
+    <article class="card" data-outcome="Publishes twice daily with zero manual work." data-full="video-automation.png" data-alt="Diagram of the AI video generation and publishing workflow" data-steps='[["Schedule starts the run", [[2.71, 14.02, 16.56, 12.94]]], ["AI writes the video prompt", [[22.21, 14.02, 16.56, 12.94]]], ["Request is signed", [[41.72, 14.02, 16.56, 12.94]]], ["Access token received", [[61.23, 14.02, 16.56, 12.94]]], ["Video generation starts", [[80.73, 14.02, 16.56, 12.94]]], ["Waiting for the video", [[80.73, 43.53, 16.56, 12.94]]], ["Checking its status", [[61.23, 43.53, 16.56, 12.94]]], ["Video is done", [[41.72, 43.53, 16.56, 12.94]]], ["Content check passed", [[22.21, 43.53, 16.56, 12.94]]], ["No API errors", [[2.71, 43.53, 16.56, 12.94]]], ["Converted to a video file", [[2.71, 73.04, 16.56, 12.94]]], ["Posted to YouTube and Facebook", [[30.33, 62.87, 16.56, 12.94], [30.33, 83.08, 16.56, 12.94]]]]' data-how='["GPT-4.1 writes a fresh prompt, title and caption.", "Google\u2019s Veo 3.1 generates an 8-second vertical video with audio.", "The workflow polls until the video is ready.", "It retries on errors or filtered content.", "It publishes to both platforms automatically."]'>
+      <div class="media"><button type="button" class="shot" aria-label="Enlarge diagram: Diagram of the AI video generation and publishing workflow"><img src="video-automation.png" alt="Diagram of the AI video generation and publishing workflow" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
+      <button type="button" class="btn how">▶ See how it works</button></div>
+      <div class="body"><h3>Fully Automated Short Videos</h3><p>Independent project.</p>
+      <div class="case"><div><h4>Problem</h4><p>Posting short videos regularly means repeatedly writing, producing and uploading them.</p></div><div><h4>Solution</h4><p>An n8n workflow that creates AI videos and posts them to YouTube and Facebook.</p></div></div></div>
+      <div class="more"><div class="tags"><span>n8n</span><span>OpenRouter</span><span>Vertex AI</span><span>YouTube API</span><span>Facebook Graph API</span></div></div>
     </article>
-    <article class="card">
-      <button type="button" class="shot" data-full="chatbot-workflow.png" data-steps='[["Customer sends a message", [[1.88, 36.67, 13.75, 15.56]]], ["n8n receives it", [[20.62, 36.67, 13.75, 15.56]]], ["AI agent reads the question", [[41.88, 35.56, 16.25, 17.78]]], ["Agent uses its model, memory and knowledge base", [[16.25, 67.26, 15.0, 12.15], [33.75, 67.26, 15.0, 12.15], [51.25, 67.26, 15.0, 12.15]]], ["Reply is formatted", [[68.75, 67.26, 15.0, 12.15]]], ["Reply sent through Meta Graph API", [[64.38, 36.67, 13.75, 15.56]]], ["Customer gets the answer", [[84.38, 36.67, 13.75, 15.56]]]]' aria-label="Enlarge diagram: Diagram of the Facebook Messenger support chatbot workflow"><img src="chatbot-workflow.png" alt="Diagram of the Facebook Messenger support chatbot workflow" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
-      <h3>AI Support Chatbot</h3>
-      <p>Independent project.</p>
-      <div class="case"><div><h4>Problem</h4><p>Customers ask questions at any hour, and the business owner can’t always reply.</p></div><div><h4>Solution</h4><p>A Facebook Messenger chatbot that answers only from a Google Docs knowledge base the owner edits, so it never invents prices, policies or details.</p></div><div><h4>Outcome</h4><p>Instant answers at any hour; the owner only handles what the bot can’t.</p></div></div>
-      <details><summary>See how it works</summary><ol><li>A customer sends a Messenger message.</li><li>n8n receives it and passes it to an LLM via OpenRouter.</li><li>The AI answers from the Google Docs knowledge base, in the customer’s language.</li><li>If the answer isn’t there, it replies politely and points to a human contact.</li><li>The reply is sent through the Meta Graph API.</li></ol></details>
-      <div class="tags"><span>Facebook Graph API</span><span>Facebook Page</span><span>n8n</span><span>LLM Prompt</span><span>Google Docs</span></div>
+    <article class="card" data-outcome="Instant answers at any hour; the owner only handles what the bot can’t." data-full="chatbot-workflow.png" data-alt="Diagram of the Facebook Messenger support chatbot workflow" data-steps='[["Customer sends a message", [[1.88, 36.67, 13.75, 15.56]]], ["n8n receives it", [[20.62, 36.67, 13.75, 15.56]]], ["AI agent reads the question", [[41.88, 35.56, 16.25, 17.78]]], ["Agent uses its model, memory and knowledge base", [[16.25, 67.26, 15.0, 12.15], [33.75, 67.26, 15.0, 12.15], [51.25, 67.26, 15.0, 12.15]]], ["Reply is formatted", [[68.75, 67.26, 15.0, 12.15]]], ["Reply sent through Meta Graph API", [[64.38, 36.67, 13.75, 15.56]]], ["Customer gets the answer", [[84.38, 36.67, 13.75, 15.56]]]]' data-how='["A customer sends a Messenger message.", "n8n receives it and passes it to an LLM via OpenRouter.", "The AI answers from the Google Docs knowledge base, in the customer\u2019s language.", "If the answer isn\u2019t there, it replies politely and points to a human contact.", "The reply is sent through the Meta Graph API."]'>
+      <div class="media"><button type="button" class="shot" aria-label="Enlarge diagram: Diagram of the Facebook Messenger support chatbot workflow"><img src="chatbot-workflow.png" alt="Diagram of the Facebook Messenger support chatbot workflow" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
+      <button type="button" class="btn how">▶ See how it works</button></div>
+      <div class="body"><h3>AI Support Chatbot</h3><p>Independent project.</p>
+      <div class="case"><div><h4>Problem</h4><p>Customers ask questions at any hour, and the business owner can’t always reply.</p></div><div><h4>Solution</h4><p>A Facebook Messenger chatbot that answers only from a Google Docs knowledge base the owner edits, so it never invents prices, policies or details.</p></div></div></div>
+      <div class="more"><div class="tags"><span>Facebook Graph API</span><span>Facebook Page</span><span>n8n</span><span>LLM Prompt</span><span>Google Docs</span></div></div>
     </article>
   </div>
 </section>
@@ -408,6 +410,9 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
     <h3 id="lb-title"></h3>
     <div class="stage" id="lb-stage"><img id="lb-img" alt=""></div>
     <div class="demo"><button class="btn" type="button" id="lb-run">▶ Test workflow</button><span class="step" id="lb-step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
+    <div class="outcome lb-out"><h4>Outcome</h4><p id="lb-outcome"></p></div>
+    <div class="lb-how"><h4>How it works</h4><ol id="lb-ol"></ol></div>
+    <p id="lb-credit"></p>
   </div>
 </div>
 <script>
@@ -419,13 +424,19 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
   function stop() { clearTimeout(timer); timer = null; clearHl(); run.disabled = false; run.textContent = '▶ Test workflow'; label.textContent = idle; }
   function open(btn) {
     opener = btn; stop();
-    steps = JSON.parse(btn.dataset.steps);
-    img.src = btn.dataset.full; img.alt = btn.querySelector('img').alt;
-    title.textContent = btn.closest('article').querySelector('h3').textContent;
+    var art = btn.closest('article'), ol = document.getElementById('lb-ol');
+    steps = JSON.parse(art.dataset.steps);
+    img.src = art.dataset.full; img.alt = art.dataset.alt;
+    title.textContent = art.querySelector('h3').textContent;
+    document.getElementById('lb-outcome').textContent = art.dataset.outcome;
+    var cr = document.getElementById('lb-credit'); cr.textContent = '';
+    if (art.dataset.credit) { var b = document.createElement('strong'); b.textContent = 'Credits: '; cr.appendChild(b); cr.appendChild(document.createTextNode(art.dataset.credit)); }
+    ol.textContent = '';
+    JSON.parse(art.dataset.how).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus();
   }
   function close() { stop(); box.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
-  document.querySelectorAll('.shot').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  document.querySelectorAll('.shot, .how').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
   closeBtn.addEventListener('click', close);
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   document.addEventListener('keydown', function (e) {
