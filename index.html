@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clifford Catalan | Technical VA &amp; AI Automation Specialist</title>
+<title>JCOM AI Automation | Clifford Catalan, Technical VA &amp; AI Automation Specialist</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='6' width='32' height='30' rx='10' fill='%2338d9c0'/%3E%3Crect x='8' y='11' width='24' height='20' rx='7' fill='%230b1830'/%3E%3Cpath d='M13 22q3-5 6 0M21 22q3-5 6 0' stroke='%23e9fffb' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="description" content="Technical Virtual Assistant and AI Automation Specialist. n8n, Make.com, Zapier, Python and LLM workflows.">
 <script>
 try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
@@ -130,21 +131,52 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .lb-close { position:absolute; right:12px; top:10px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1.1rem; cursor:pointer; }
   .lb-close:hover { border-color:var(--accent); }
   .lb-box .demo { margin:14px 0 0; }
-  #chat-open { position:fixed; right:16px; bottom:14px; z-index:90; width:78px; height:78px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 6px 12px rgba(0,0,0,.4)); }
+  #chat-open { position:fixed; right:14px; bottom:10px; z-index:90; width:96px; height:106px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
   #chat-open[hidden] { display:none; }
-  #chat-open svg { display:block; width:100%; height:100%; animation:jbob 3s ease-in-out infinite; }
-  #chat-open:hover svg, #chat-open:focus-visible svg { animation:none; transform:rotate(-6deg) scale(1.1); transition:transform .2s; }
-  #chat-open:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:50%; }
-  @keyframes jbob { 50% { transform:translateY(-6px); } }
-  .j-eye { animation:jblink 4.5s infinite; transform-box:fill-box; transform-origin:center; }
-  @keyframes jblink { 0%,93%,100% { transform:scaleY(1); } 96% { transform:scaleY(.1); } }
-  .j-ant { animation:jglow 1.8s ease-in-out infinite; }
-  @keyframes jglow { 50% { opacity:.35; } }
-  #jcom-tip { position:fixed; right:100px; bottom:34px; z-index:90; max-width:calc(100vw - 130px); background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:14px; padding:9px 14px; font:600 .88rem system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3); text-align:left; }
+  .jr { display:block; width:100%; height:100%; overflow:visible; transition:transform .25s; }
+  #chat-open:hover .jr, #chat-open:focus-visible .jr { transform:scale(1.08) rotate(-3deg); }
+  #chat-open:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:24px; }
+  .jr * { transform-box:view-box; }
+  .jr-e { display:none; }
+  .jr[data-mood="idle"] .jr-e.idle, .jr[data-mood="happy"] .jr-e.happy, .jr[data-mood="excited"] .jr-e.excited, .jr[data-mood="love"] .jr-e.love, .jr[data-mood="thinking"] .jr-e.thinking, .jr[data-mood="surprised"] .jr-e.surprised, .jr[data-mood="sad"] .jr-e.sad, .jr[data-mood="sleepy"] .jr-e.sleepy { display:inline; }
+  .jr-z { display:none; }
+  .jr[data-mood="sleepy"] .jr-z { display:inline; animation:jrz 2.4s ease-in-out infinite; }
+  @keyframes jrz { 0%{opacity:0;transform:translateY(6px);} 50%{opacity:1;} 100%{opacity:0;transform:translateY(-6px);} }
+  .jr-all { animation:jrbob 3.2s ease-in-out infinite; }
+  .jr-hb { animation:jrbob 3.2s ease-in-out -.8s infinite; }
+  .jr-armL { transform-origin:52px 136px; animation:jrarm 3.2s ease-in-out -1.4s infinite; }
+  .jr-armR { transform-origin:150px 140px; animation:jrarm 3.2s ease-in-out -2.2s infinite reverse; }
+  .jr-core { animation:jrcore 2s ease-in-out infinite; }
+  .jr-sh { animation:jrsh 3.2s ease-in-out infinite; transform-origin:100px 212px; }
+  .jr-blink { transform-origin:center; transform-box:fill-box; animation:jblink 4.5s infinite; }
+  .jr-head { transition:transform .15s ease-out; transform-origin:100px 100px; }
+  .jr-eyes { transition:transform .15s ease-out; }
+  .jr-d1,.jr-d2,.jr-d3 { animation:jrdot 1s infinite; } .jr-d2 { animation-delay:.2s; } .jr-d3 { animation-delay:.4s; }
+  .jr-tear { animation:jrtear 1.6s infinite; }
+  @keyframes jrbob { 50% { transform:translateY(-5px); } }
+  @keyframes jrsh { 50% { transform:scaleX(.82); opacity:.18; } }
+  @keyframes jrarm { 50% { transform:rotate(6deg); } }
+  @keyframes jrcore { 50% { opacity:.55; } }
+  @keyframes jrdot { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+  @keyframes jrtear { 0% { transform:translateY(0); opacity:1; } 100% { transform:translateY(10px); opacity:0; } }
+  @keyframes jrwave { 0%,100% { transform:rotate(0); } 25% { transform:rotate(135deg); } 50% { transform:rotate(105deg); } 75% { transform:rotate(135deg); } }
+  @keyframes jrjump { 0%,100% { transform:translateY(0); } 30% { transform:translateY(-22px); } 55% { transform:translateY(0); } 75% { transform:translateY(-9px); } }
+  @keyframes jrshake { 0%,100% { transform:rotate(0); } 25% { transform:rotate(-5deg); } 75% { transform:rotate(5deg); } }
+  @keyframes jrtilt { 50% { transform:rotate(-7deg); } }
+  @keyframes jrdroop { to { transform:translateY(8px) rotate(6deg); } }
+  .jr[data-act="wave"] .jr-armL { animation:jrwave 1.1s ease-in-out 2; }
+  .jr[data-act="jump"] .jr-all { animation:jrjump .7s ease-in-out infinite; }
+  .jr[data-act="shake"] .jr-hb { animation:jrshake .5s ease-in-out 3; }
+  .jr[data-act="tilt"] .jr-hb { animation:jrtilt 1.4s ease-in-out infinite; }
+  .jr[data-act="sleep"] .jr-hb { animation:jrdroop 1.2s ease-out forwards; }
+  .jr[data-act="hop"] .jr-all { animation:jrjump .45s ease-out 1; }
+  .logo { display:inline-flex; align-items:center; gap:9px; }
+  .logo svg { width:30px; height:30px; flex:none; }
+  #jcom-tip { position:fixed; right:118px; bottom:40px; z-index:90; max-width:calc(100vw - 150px); background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:14px; padding:9px 14px; font:600 .88rem system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3); text-align:left; }
   #jcom-tip[hidden] { display:none; }
   .ch-head .who { display:flex; align-items:center; gap:10px; }
-  .ch-head svg { width:40px; height:40px; animation:none; flex:none; }
-  @media (prefers-reduced-motion:reduce) { #chat-open svg, .j-eye, .j-ant { animation:none; } }
+  .ch-head svg { width:44px; height:48px; flex:none; }
+  @media (prefers-reduced-motion:reduce) { .jr *, .jr { animation:none !important; } }
   #chat { position:fixed; right:18px; bottom:18px; z-index:91; width:350px; max-width:calc(100vw - 32px); height:480px; max-height:calc(100vh - 36px); display:flex; flex-direction:column; background:var(--card); border:1px solid var(--accent); border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.45); overflow:hidden; }
   #chat[hidden] { display:none; }
   .ch-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); }
@@ -173,7 +205,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">CLIFFORD <span>CATALAN</span></a>
+    <a class="logo" href="#top" aria-label="JCOM AI Automation, home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><line x1="20" y1="3" x2="20" y2="8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="3" r="2.4" fill="var(--accent)"/><rect x="2" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="33.5" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="6" y="8" width="28" height="26" rx="9" fill="var(--accent)"/><rect x="9.5" y="12" width="21" height="17" rx="6" fill="#0b1830"/><path d="M14 21q2.6-4 5.2 0M20.8 21q2.6-4 5.2 0" stroke="#e9fffb" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>JCOM <span>AI Automation</span></a>
     <div class="links">
       <a href="#services">Services</a>
       <a href="#experience">Experience</a>
@@ -190,7 +222,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   <div class="wrap intro">
   <img class="portrait" src="photo.jpg" alt="Portrait of Clifford Catalan">
   <div>
-    <p class="eyebrow">Technical Virtual Assistant &amp; AI Automation Specialist</p>
+    <p class="eyebrow">Clifford Pas C. Catalan · Technical Virtual Assistant &amp; AI Automation Specialist</p>
     <h1>I turn repetitive work into automated systems.</h1>
     <p class="lead">I design and deploy AI workflows, chatbots, API integrations and automated reporting pipelines using n8n, Make.com, Zapier, Python and modern LLMs, so businesses move faster with less effort.</p>
     <a class="btn" href="#contact">Work with me</a>
@@ -345,6 +377,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   function end(msg) {
     clearInterval(timer); tasks.forEach(function (t) { t.on = t.on && t.auto; }); draw();
     status.textContent = msg; cta.hidden = false;
+    if (window.jcomMood) window.jcomMood(/^Budget gone/.test(msg) ? 'sad' : 'love', 4000);
     start.disabled = false; start.textContent = 'Play again';
   }
   function tick() {
@@ -361,6 +394,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   }
   start.addEventListener('click', function () {
     cash = 1000; time = 0; board.textContent = ''; cta.hidden = true;
+    if (window.jcomMood) window.jcomMood('thinking', 1500);
     tasks = list.map(function (item) {
       var t = { name: item[0], cost: item[1], on: false, auto: false, el: document.createElement('button') };
       t.el.type = 'button';
@@ -524,21 +558,97 @@ window.BOOKING_URL = '';
 /* AI chatbot: to connect one built in n8n, paste its webhook URL between the quotes. Leave empty to use the built-in answers. */
 window.CHAT_WEBHOOK = '';
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="jrW" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f8"/><stop offset="1" stop-color="#b9c4d6"/></radialGradient>
+  <radialGradient id="jrB" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#bfdcff"/><stop offset=".55" stop-color="#7fb2ec"/><stop offset="1" stop-color="#4a7fc4"/></radialGradient>
+  <radialGradient id="jrS" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#2a323f"/><stop offset="1" stop-color="#06090e"/></radialGradient>
+  <radialGradient id="jrG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9ff3ff"/><stop offset="1" stop-color="#38b6ff"/></radialGradient>
+</defs></svg>
 <button id="chat-open" type="button" aria-expanded="false" aria-controls="chat" aria-label="Chat with JCOM">
-  <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-    <line x1="40" y1="9" x2="40" y2="19" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-    <circle class="j-ant" cx="40" cy="7" r="4.5" fill="var(--accent)"/>
-    <rect x="7" y="33" width="8" height="15" rx="4" fill="var(--accent)"/>
-    <rect x="65" y="33" width="8" height="15" rx="4" fill="var(--accent)"/>
-    <rect x="13" y="18" width="54" height="46" rx="15" fill="var(--accent)"/>
-    <rect x="19" y="24" width="42" height="33" rx="11" fill="#0b1830"/>
-    <ellipse class="j-eye" cx="31" cy="38" rx="4.6" ry="5.6" fill="#e9fffb"/>
-    <ellipse class="j-eye" cx="49" cy="38" rx="4.6" ry="5.6" fill="#e9fffb"/>
-    <path d="M32 48.5q8 6 16 0" stroke="#e9fffb" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <rect x="25" y="65" width="30" height="11" rx="5.5" fill="var(--accent)" opacity=".85"/>
+  <svg class="jr" viewBox="0 0 200 220" aria-hidden="true" focusable="false" data-mood="idle">
+    <ellipse class="jr-sh" cx="100" cy="212" rx="42" ry="6" fill="#000" opacity=".28"/>
+    <g class="jr-all">
+      <g class="jr-body"><ellipse cx="100" cy="162" rx="41" ry="45" fill="url(#jrW)"/>
+        <path d="M59 152C60 130 78 121 100 121s40 9 41 31c-13 7-29 8-41 22-12-14-28-15-41-22z" fill="url(#jrB)"/>
+        <circle cx="100" cy="148" r="14" fill="#cfe6ff" opacity=".9"/><circle class="jr-core" cx="100" cy="148" r="9.5" fill="url(#jrG)"/></g>
+      <g class="jr-armR"><rect x="140" y="132" width="19" height="42" rx="9.5" fill="url(#jrB)" transform="rotate(-18 150 150)"/></g>
+      <g class="jr-armL"><rect x="40" y="128" width="19" height="44" rx="9.5" fill="url(#jrW)" transform="rotate(14 50 150)"/><circle cx="50" cy="170" r="7" fill="url(#jrB)"/></g>
+      <g class="jr-head"><g class="jr-hb">
+        <ellipse cx="62" cy="20" rx="6" ry="17" fill="url(#jrB)" transform="rotate(-14 62 20)"/>
+        <ellipse cx="146" cy="28" rx="6" ry="17" fill="url(#jrB)" transform="rotate(32 146 28)"/>
+        <circle cx="44" cy="68" r="15" fill="url(#jrB)"/><circle cx="156" cy="68" r="15" fill="url(#jrB)"/>
+        <rect x="48" y="30" width="104" height="80" rx="32" fill="url(#jrW)"/>
+        <rect x="57" y="39" width="86" height="60" rx="22" fill="url(#jrS)"/>
+        <path d="M66 46q34-9 68 0" stroke="#fff" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g stroke="#52e3ff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"><path d="M64 52v-5h5"/><path d="M136 52v-5h-5"/><path d="M64 87v5h5"/><path d="M136 87v5h-5"/></g>
+        <g class="jr-eyes" fill="#6cf0ff" stroke="#6cf0ff" stroke-linecap="round" stroke-linejoin="round">
+          <g class="jr-e idle"><ellipse class="jr-blink" cx="84" cy="68" rx="5.5" ry="8" stroke="none"/><ellipse class="jr-blink" cx="116" cy="68" rx="5.5" ry="8" stroke="none"/></g>
+          <g class="jr-e happy" fill="none" stroke-width="4.5"><path d="M74 72q10-15 20 0"/><path d="M106 72q10-15 20 0"/></g>
+          <g class="jr-e excited" stroke="none"><path d="M84 57l3.2 8 8 1-6.2 5.4 2 8.2-7-4.6-7 4.6 2-8.2-6.2-5.4 8-1z"/><path d="M116 57l3.2 8 8 1-6.2 5.4 2 8.2-7-4.6-7 4.6 2-8.2-6.2-5.4 8-1z"/></g>
+          <g class="jr-e love" stroke="none"><path d="M84 79C69 70 72 58 79 58c3 0 5 2 5 4 0-2 2-4 5-4 7 0 10 12-5 21z"/><path d="M116 79C101 70 104 58 111 58c3 0 5 2 5 4 0-2 2-4 5-4 7 0 10 12-5 21z"/></g>
+          <g class="jr-e thinking" stroke="none"><ellipse cx="88" cy="62" rx="4.5" ry="6.5"/><ellipse cx="120" cy="62" rx="4.5" ry="6.5"/><circle class="jr-d1" cx="90" cy="84" r="2.6"/><circle class="jr-d2" cx="100" cy="84" r="2.6"/><circle class="jr-d3" cx="110" cy="84" r="2.6"/></g>
+          <g class="jr-e surprised" fill="none" stroke-width="3.5"><circle cx="84" cy="66" r="9"/><circle cx="116" cy="66" r="9"/><circle cx="84" cy="66" r="3" fill="#6cf0ff" stroke="none"/><circle cx="116" cy="66" r="3" fill="#6cf0ff" stroke="none"/></g>
+          <g class="jr-e sad" stroke-width="3.5"><ellipse cx="84" cy="72" rx="4.5" ry="6.5" stroke="none"/><ellipse cx="116" cy="72" rx="4.5" ry="6.5" stroke="none"/><path d="M74 55l20 6" fill="none"/><path d="M126 55l-20 6" fill="none"/><path class="jr-tear" d="M92 80q-4 6 0 9q4-3 0-9z" fill="#9fe9ff" stroke="none"/></g>
+          <g class="jr-e sleepy" fill="none" stroke-width="4"><path d="M76 70h16"/><path d="M108 70h16"/></g>
+        </g>
+        <g class="jr-z" fill="#6cf0ff" font-family="system-ui,sans-serif" font-weight="800"><text x="128" y="36" font-size="15">z</text><text x="140" y="24" font-size="11">z</text></g>
+      </g></g>
+    </g>
   </svg>
 </button>
 <button id="jcom-tip" type="button" hidden>Hi, I’m JCOM 👋 Ask me about our work.</button>
+<script>
+(function () {
+  var open = document.getElementById('chat-open'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bots = [open.querySelector('.jr')], ACT = { happy: 'wave', excited: 'jump', love: 'jump', thinking: 'tilt', surprised: 'hop', sad: 'shake', sleepy: 'sleep' };
+  var cur = 'idle', back = null, nap = null, lastMove = 0;
+  window.jcomAdd = function (svg) { bots.push(svg); apply(); };
+  function apply() { bots.forEach(function (b) { b.setAttribute('data-mood', cur); if (ACT[cur]) b.setAttribute('data-act', ACT[cur]); else b.removeAttribute('data-act'); }); }
+  function arm() { clearTimeout(nap); nap = setTimeout(function () { mood('sleepy'); }, 30000); }
+  function mood(name, ms) {
+    clearTimeout(back); cur = name; apply();
+    if (ms) back = setTimeout(function () { cur = 'idle'; apply(); }, ms);
+    if (name !== 'sleepy') arm();
+  }
+  window.jcomMood = mood;
+  function wake() { if (cur === 'sleepy') mood('surprised', 1100); else arm(); }
+  var tx = 0, ty = 0, raf = 0;
+  function look() {
+    raf = 0; if (still) return;
+    var head = open.querySelector('.jr-head'), eyes = open.querySelector('.jr-eyes'), r = open.getBoundingClientRect();
+    if (r.width === 0) return;
+    var dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height * .4), d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 400);
+    var ux = dx / d * k, uy = dy / d * k;
+    head.style.transform = 'translate(' + (ux * 5).toFixed(1) + 'px,' + (uy * 3).toFixed(1) + 'px) rotate(' + (ux * 7).toFixed(1) + 'deg)';
+    eyes.style.transform = 'translate(' + (ux * 6).toFixed(1) + 'px,' + (uy * 4).toFixed(1) + 'px)';
+  }
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(look); lastMove = Date.now(); wake(); }, { passive: true });
+  window.addEventListener('keydown', wake); window.addEventListener('touchstart', wake, { passive: true });
+  open.addEventListener('mouseenter', function () { if (cur === 'idle') mood('happy', 2300); });
+  open.addEventListener('click', function () { mood('excited', 1200); });
+  window.addEventListener('scroll', function () { if (cur === 'sleepy') wake(); }, { passive: true });
+  /* react to the section being viewed */
+  var seen = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting || seen[e.target.id]) return; seen[e.target.id] = 1;
+      if (e.target.id === 'game') mood('excited', 2500);
+      else if (e.target.id === 'inquiry') mood('happy', 2500);
+      else if (e.target.id === 'works') mood('thinking', 1800);
+      else if (e.target.id === 'testimonials') mood('love', 2500);
+    }); }, { threshold: .35 });
+    ['game', 'inquiry', 'works', 'testimonials'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  /* theme toggle */
+  document.getElementById('theme').addEventListener('click', function () { mood(document.documentElement.dataset.theme === 'light' ? 'happy' : 'sleepy', 1800); if (document.documentElement.dataset.theme !== 'light') setTimeout(function () { if (cur === 'sleepy') mood('idle'); }, 1800); });
+  /* diagram pop-up */
+  var lbr = document.getElementById('lb-run'); if (lbr) lbr.addEventListener('click', function () { mood('excited', 4000); });
+  var lbo = document.getElementById('lightbox'); if (lbo) document.querySelectorAll('.shot, .how').forEach(function (b) { b.addEventListener('click', function () { mood('surprised', 1000); }); });
+  /* greeting on load */
+  setTimeout(function () { mood('happy', 3200); }, 700);
+  arm();
+})();
+</script>
 <div id="chat" role="dialog" aria-label="Chat assistant" hidden>
   <div class="ch-head"><div class="who"><div><b>JCOM</b><small>Automated assistant</small></div></div><button class="ch-x" type="button" id="ch-close" aria-label="Close chat">✕</button></div>
   <div id="ch-log" role="log" aria-live="polite"></div>
@@ -551,7 +661,7 @@ window.CHAT_WEBHOOK = '';
   var started = false, sid = Math.random().toString(36).slice(2), chunks = null, df = {};
   var FORM = [['Send an inquiry', '#inquiry']];
   var STOP = ('the and for are you your with what that this have has how can does about from they them there their will would could should into out our any all not but who why when where which was were been being tell please want know like need get use used using also than then just more some most very much many clifford site website outcome result problem solution credit project give achieve achieved').split(' ');
-  document.querySelector('.ch-head .who').insertBefore(open.querySelector('svg').cloneNode(true), document.querySelector('.ch-head .who').firstChild);
+  var hb = open.querySelector('svg').cloneNode(true); document.querySelector('.ch-head .who').insertBefore(hb, document.querySelector('.ch-head .who').firstChild); if (window.jcomAdd) window.jcomAdd(hb);
 
   function booking() {
     return window.BOOKING_URL
@@ -659,8 +769,8 @@ window.CHAT_WEBHOOK = '';
   function ask(q) {
     q = q.trim(); if (!q) return;
     say(q, 'me'); input.value = '';
-    var wait = say('…', 'bot'); wait.classList.add('dots');
-    function done(r) { wait.remove(); say(r.a, 'bot', r.go); }
+    var wait = say('…', 'bot'); wait.classList.add('dots'); if (window.jcomMood) window.jcomMood('thinking');
+    function done(r) { wait.remove(); say(r.a, 'bot', r.go); if (window.jcomMood) window.jcomMood(/^I can only answer/.test(r.a) ? 'sad' : 'happy', 3000); }
     var url = window.CHAT_WEBHOOK;
     if (url) {
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 15000);
@@ -671,7 +781,7 @@ window.CHAT_WEBHOOK = '';
     } else setTimeout(function () { done(local(q)); }, 450);
   }
   function show() {
-    tip.hidden = true; box.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
+    tip.hidden = true; box.hidden = false; open.hidden = true; if (window.jcomMood) window.jcomMood('happy', 2600); open.setAttribute('aria-expanded', 'true');
     if (!started) {
       started = true;
       say('Hi! I’m JCOM, your automated assistant here. I answer from the information on this site, and if I can’t, I’ll point you to the inquiry form. Try asking about our services, projects, tools or pricing.', 'bot');
@@ -683,6 +793,7 @@ window.CHAT_WEBHOOK = '';
   document.getElementById('ch-close').addEventListener('click', function () { hide(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden && document.getElementById('lightbox').hidden) hide(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+  input.addEventListener('input', function () { if (window.jcomMood) window.jcomMood('surprised', 700); });
   var seen = false; try { seen = sessionStorage.getItem('jcomTip') === '1'; } catch (e) {}
   if (!seen) setTimeout(function () {
     if (!box.hidden) return;
