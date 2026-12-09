@@ -38,7 +38,15 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .card ul { padding-left:18px; }
   .tags { margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; }
   .tags span { font-size:.78rem; border:1px solid var(--line); border-radius:20px; padding:2px 10px; color:var(--accent); }
-  footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  .ft-top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
+  .ft-brand p { margin:10px 0 0; max-width:340px; color:var(--muted); }
+  .ft-links { display:flex; flex-wrap:wrap; gap:6px 22px; padding-top:8px; }
+  .ft-links a { color:var(--muted); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; font-weight:600; }
+  .ft-links a:hover { color:var(--accent); }
+  .ft-links a[hidden] { display:none; }
+  .ft-bot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:.85rem; }
+  .ft-bot a { color:inherit; }
+  footer { padding:28px 0 96px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
   .works { display:grid; gap:24px; }
   .shot { display:block; margin-bottom:16px; background:#fff; border-radius:8px; padding:8px; }
   .shot img { display:block; width:100%; height:auto; }
@@ -171,6 +179,10 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .jr[data-act="sleep"] .jr-hb { animation:jrdroop 1.2s ease-out forwards; }
   .jr[data-act="hop"] .jr-all { animation:jrjump .45s ease-out 1; }
   .logo { display:inline-flex; align-items:center; gap:9px; }
+  .cbtns { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 14px; }
+  .cbtns .btn { display:inline-flex; align-items:center; gap:8px; margin:0; }
+  .bi { width:18px; height:18px; flex:none; }
+  .bb { display:inline-grid; place-items:center; width:20px; height:20px; border:1.8px solid currentColor; border-radius:6px; font:800 .6rem/1 system-ui,sans-serif; }
   .logo svg { width:32px; height:32px; flex:none; }
   .logo .bt { color:var(--text); display:flex; flex-direction:column; line-height:1.05; white-space:nowrap; }
   .logo .bt small { font-size:.66rem; font-weight:600; letter-spacing:.02em; color:var(--muted); text-transform:none; margin-top:3px; }
@@ -219,7 +231,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
       <a href="#works">Works</a>
       <a href="#testimonials">Testimonials</a>
       <a href="#game">Play</a>
-      <a href="#contact">Contact</a>
+      <a href="#inquiry">Contact</a>
       <button id="theme" type="button">☀️ Light</button>
     </div>
   </div>
@@ -232,7 +244,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
     <p class="eyebrow">Clifford Pas C. Catalan · Technical Virtual Assistant &amp; AI Automation Specialist</p>
     <h1>I turn repetitive work into automated systems.</h1>
     <p class="lead">I design and deploy AI workflows, chatbots, API integrations and automated reporting pipelines using n8n, Make.com, Zapier, Python and modern LLMs, so businesses move faster with less effort.</p>
-    <a class="btn" href="#contact">Work with me</a>
+    <a class="btn" href="#inquiry">Work with me</a>
     <a class="btn alt" href="#works">See my work</a>
   </div>
   </div>
@@ -343,8 +355,8 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 </section>
 
 <section id="inquiry">
-  <h2>Send an Inquiry</h2>
-  <p class="hint">Tell me about the task you want to automate. The button opens your email app with your message ready to send.</p>
+  <h2>Tell me about the task you want to automate</h2>
+  <p class="hint">I help business owners spend less time on repetitive work and more on activities that drive growth. The button opens your email app with your message ready to send.</p>
   <form id="inquiry-form" class="card">
     <label>Your name<input name="name" required autocomplete="name"></label>
     <label>Your email<input name="email" type="email" required autocomplete="email"></label>
@@ -355,17 +367,23 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   </form>
 </section>
 
-<section id="contact">
-  <h2>Let's build systems that work for you</h2>
-  <p class="lead">I help business owners spend less time on repetitive work and more on activities that drive growth.</p>
-  <a class="btn" href="mailto:Catalan.cliffordpas@gmail.com">Email me</a>
-  <a class="btn alt" href="https://www.linkedin.com/in/catalancliffordpas/" target="_blank" rel="noopener">LinkedIn</a>
-  <p>Catalan.cliffordpas@gmail.com<br><a href="tel:+639615596091">+63 961 559 6091</a><br>Nueva Ecija, Philippines</p>
-</section>
-
 </main>
 
-<footer><div class="wrap">© 2026 Clifford Pas C. Catalan</div></footer>
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand"><a class="logo" href="#top" aria-label="JCOM Automation by Clifford, Technical VA, home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><line x1="20" y1="3" x2="20" y2="8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="3" r="2.4" fill="var(--accent)"/><rect x="2" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="33.5" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="6" y="8" width="28" height="26" rx="9" fill="var(--accent)"/><rect x="9.5" y="12" width="21" height="17" rx="6" fill="#0b1830"/><path d="M14 21q2.6-4 5.2 0M20.8 21q2.6-4 5.2 0" stroke="#e9fffb" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="bt"><b>JCOM <span>Automation</span></b><small>by Clifford, Technical VA</small></span></a><p>Automation that gives busy business owners their time back.</p></div>
+      <div class="ft-links">
+        <a href="https://calendar.app.google/MBHYinLUJM88cKCK9" target="_blank" rel="noopener">Book a call</a>
+        <a href="mailto:Catalan.cliffordpas@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/catalancliffordpas/" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="b-upwork" href="#" target="_blank" rel="noopener" hidden>Upwork</a>
+        <a id="b-facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© 2026 Clifford Pas C. Catalan</span><span><a href="tel:+639615596091">+63 961 559 6091</a> · Nueva Ecija, Philippines</span></div>
+  </div>
+</footer>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -561,7 +579,11 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
 </script>
 <script>
 /* Booking: paste your Calendly or Google Calendar booking link between the quotes. JCOM then offers a "Book a call" button. */
-window.BOOKING_URL = '';
+window.BOOKING_URL = 'https://calendar.app.google/MBHYinLUJM88cKCK9';
+/* Paste your profile links between the quotes. Each button appears automatically once a link is added. */
+window.UPWORK_URL = '';
+window.FACEBOOK_URL = '';
+[['b-upwork', window.UPWORK_URL], ['b-facebook', window.FACEBOOK_URL]].forEach(function (x) { var a = document.getElementById(x[0]); if (a && x[1]) { a.href = x[1]; a.hidden = false; } });
 /* AI chatbot: to connect one built in n8n, paste its webhook URL between the quotes. Leave empty to use the built-in answers. */
 window.CHAT_WEBHOOK = '';
 </script>
@@ -672,7 +694,7 @@ window.CHAT_WEBHOOK = '';
 
   function booking() {
     return window.BOOKING_URL
-      ? { a: 'You can book a call with us here.', go: [['Book a call', window.BOOKING_URL]] }
+      ? { a: 'You can book a call with Clifford here. Pick any open time that suits you.', go: [['Book a call', window.BOOKING_URL]] }
       : { a: 'Online booking isn’t available on this site yet. Please send an inquiry and we’ll get back to you.', go: FORM };
   }
   var FAQ = [
