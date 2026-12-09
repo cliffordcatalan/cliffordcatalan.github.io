@@ -122,6 +122,9 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .lb-box h3 { margin:0 48px 12px 0; }
   .lb-box .stage { background:#fff; border-radius:8px; padding:8px; }
   .lb-box .stage img { display:block; width:100%; height:auto; }
+  .shot.tall img { width:auto; max-width:100%; max-height:380px; margin:0 auto; }
+  .lb-box .stage.tall { width:fit-content; max-width:100%; margin:0 auto; padding:0; }
+  .lb-box .stage.tall img { width:auto; max-width:100%; max-height:68vh; }
   .lb-close { position:absolute; right:12px; top:10px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1.1rem; cursor:pointer; }
   .lb-close:hover { border-color:var(--accent); }
   .lb-box .demo { margin:14px 0 0; }
@@ -246,6 +249,20 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
       <div class="body"><h3>AI Support Chatbot</h3><p>Independent project.</p>
       <div class="case"><div><h4>Problem</h4><p>Customers ask questions at any hour, and the business owner can’t always reply.</p></div><div><h4>Solution</h4><p>A Facebook Messenger chatbot that answers only from a Google Docs knowledge base the owner edits, so it never invents prices, policies or details.</p></div></div></div>
       <div class="more"><div class="tags"><span>Facebook Graph API</span><span>Facebook Page</span><span>n8n</span><span>LLM Prompt</span><span>Google Docs</span></div></div>
+    </article>
+    <article class="card" data-tall="1" data-outcome="In the sample run, a new file was transcribed, turned into two blog posts and emailed with no manual steps." data-full="zapier-workflow.png" data-alt="Zapier workflow: Google Drive trigger, filter, AI transcription, AI blog posts, paths and Gmail" data-steps='[["Google Drive finds a new file in the folder", [[28.7, 1.37, 42.46, 8.68]]], ["Filter checks that the file passes the rules", [[28.7, 15.53, 42.46, 8.77]]], ["AI by Zapier generates the transcription", [[28.7, 29.77, 42.46, 8.77]]], ["AI by Zapier writes two blog posts", [[28.7, 44.02, 42.46, 8.77]]], ["Paths split the run into Path A and Path B", [[28.7, 58.26, 42.46, 6.3]]], ["Path B’s conditions are met, so it runs (Path A’s were not)", [[1.88, 73.42, 42.61, 10.05], [55.51, 73.42, 42.46, 8.77]]], ["Gmail sends the email on Path B", [[55.51, 87.67, 42.46, 8.77]]]]' data-how='["Google Drive: a new file added to the folder starts the workflow.", "Filter by Zapier: checks the file against the rules and stops anything that doesn’t qualify.", "AI by Zapier: generates a transcription of the file.", "AI by Zapier: writes two blog posts from the transcript.", "Paths: splits the run into Path A and Path B, each with its own conditions.", "Only the path whose conditions are met runs. In the sample run that was Path B; Path A was skipped.", "Gmail: the path that ran sends the email."]'>
+      <div class="media"><button type="button" class="shot tall" aria-label="Enlarge diagram: Zapier content repurposing workflow"><img src="zapier-workflow.png" alt="Zapier workflow: Google Drive trigger, filter, AI transcription, AI blog posts, paths and Gmail" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
+      <button type="button" class="btn how">▶ See how it works</button></div>
+      <div class="body"><h3>Content Repurposing Automation</h3><p>Sample project built in Zapier.</p>
+      <div class="case"><div><h4>Problem</h4><p>Turning a recording into written content by hand means transcribing it, drafting blog posts and sending the results, again and again.</p></div><div><h4>Solution</h4><p>A Zapier workflow that watches a Google Drive folder, transcribes each new file with AI, writes two blog posts from it and emails the result through Gmail.</p></div></div></div>
+      <div class="more"><div class="tags"><span>Zapier</span><span>Google Drive</span><span>AI by Zapier</span><span>Filter</span><span>Paths</span><span>Gmail</span></div></div>
+    </article>
+    <article class="card" data-outcome="Each email attachment is reviewed by AI, saved to Google Drive and logged in Google Sheets automatically." data-full="make-workflow.png" data-alt="Make.com scenario: Gmail, Google Gemini AI, Google Drive and Google Sheets" data-steps='[["Gmail watches for new emails", [[1.57, 4.55, 12.88, 89.55]]], ["Gmail lists the email’s attachments", [[17.38, 4.55, 12.88, 89.55]]], ["Google Gemini AI uploads each file", [[33.62, 4.55, 12.88, 89.55]]], ["Google Gemini AI reads it and generates a response", [[49.93, 4.55, 12.88, 89.55]]], ["Google Drive uploads the file", [[67.6, 4.55, 12.88, 89.55]]], ["Google Sheets adds a row to the log", [[85.12, 4.55, 12.88, 89.55]]]]' data-how='["Gmail: watches the inbox for new emails.", "Gmail: lists the attachments and media in each email, so every file is handled.", "Google Gemini AI: uploads the file so it can be read.", "Google Gemini AI: reads the content and generates a response.", "Google Drive: uploads the file to a Drive folder.", "Google Sheets: adds a row to log the processed file."]'>
+      <div class="media"><button type="button" class="shot" aria-label="Enlarge diagram: Make.com Gmail attachment processing scenario"><img src="make-workflow.png" alt="Make.com scenario: Gmail, Google Gemini AI, Google Drive and Google Sheets" loading="lazy"><span class="zoom">🔍 Click to enlarge</span></button>
+      <button type="button" class="btn how">▶ See how it works</button></div>
+      <div class="body"><h3>Gmail Attachment Processing</h3><p>Sample project built in Make.com.</p>
+      <div class="case"><div><h4>Problem</h4><p>Attachments arrive in Gmail with unclear names, and reviewing, renaming, filing and logging each one by hand takes time.</p></div><div><h4>Solution</h4><p>A Make.com scenario that watches Gmail, passes each attachment to Google Gemini AI to read, saves the file to Google Drive and logs it in Google Sheets.</p></div></div></div>
+      <div class="more"><div class="tags"><span>Make.com</span><span>Gmail</span><span>Google Gemini AI</span><span>Google Drive</span><span>Google Sheets</span></div></div>
     </article>
   </div>
 </section>
@@ -461,6 +478,7 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
     opener = btn; stop();
     var art = btn.closest('article'), ol = document.getElementById('lb-ol');
     steps = JSON.parse(art.dataset.steps);
+    stage.classList.toggle('tall', art.dataset.tall === '1');
     img.src = art.dataset.full; img.alt = art.dataset.alt;
     title.textContent = art.querySelector('h3').textContent;
     document.getElementById('lb-outcome').textContent = art.dataset.outcome;
@@ -545,11 +563,13 @@ window.CHAT_WEBHOOK = '';
     [/book|schedul|appointment|meeting|consult|calendar|calendly|\bcall\b/, booking],
     [/outcome|result|problem|solution|credit|achiev/, function (q) { return search(q); }],
     [/pric|cost|rate|quote|how much|budget|fee|charge|afford/, 'Pricing depends on what needs to be automated. Tell us about your task through the inquiry form and we’ll reply with a proposal.', FORM],
+    [/zapier|repurpos|blog|transcri|google drive|gmail/, 'Content Repurposing Automation (sample project built in Zapier): a Google Drive trigger finds a new file, a filter checks it, AI by Zapier transcribes it and writes two blog posts, then Paths decide which route runs and Gmail sends the email. In the sample run, Path B ran and sent one email.', [['See the projects', '#works']]],
+    [/make\.com|\bmake\b|integromat|attachment|gemini|google sheets/, 'Gmail Attachment Processing (sample project built in Make.com): a scenario watches Gmail, lists each email’s attachments, uploads them to Google Gemini AI, which reads the content and generates a response, then uploads the file to Google Drive and adds a row to Google Sheets.', [['See the projects', '#works']]],
     [/philgeps|procurement|bid|tender/, 'PhilGEPS Bid Monitoring System (client work at Lvrage): an n8n pipeline that tracks new bid opportunities on the Philippine procurement portal and reports the relevant ones daily, roughly 100 to 500 notices per day. Scraping uses the open-source PhilGEPS scraper by nathgsa; the n8n automation, filtering, reporting and scheduling are our own work.', [['See the projects', '#works']]],
     [/video|youtube|veo|social media/, 'Fully Automated Short Videos: an n8n workflow that creates AI videos and posts them to YouTube and Facebook twice daily. GPT-4.1 writes the prompt, title and caption, Veo 3.1 generates the video, and it retries on errors or filtered content.', [['See the projects', '#works']]],
     [/chatbot|chat bot|messenger|support bot|customer support/, 'AI Support Chatbot: a Facebook Messenger bot that answers only from a Google Docs knowledge base the business owner edits. If the answer isn’t there, it replies politely and points to a human contact. Built with n8n, Meta Graph API, Google Docs and an LLM via OpenRouter.', [['See the projects', '#works']]],
     [/how (do|does) (you|clifford) work|work together|your process|approach|hand ?over|steps/, 'How we work together:\n1. Discuss: the task that takes up your time and the result you want.\n2. Plan: map the current process and propose a workflow.\n3. Build: build the automation and connect your tools.\n4. Test: check it with sample data and fix problems.\n5. Hand over: show you how it works and agree on monitoring.', [['See the process', '#process']]],
-    [/project|portfolio|work sample|example|previous work|built/, 'There are three projects:\n• PhilGEPS Bid Monitoring System\n• Fully Automated Short Videos\n• AI Support Chatbot\nAsk about any of them, or open the Previous Works section.', [['Open Previous Works', '#works']]],
+    [/project|portfolio|work sample|example|previous work|built/, 'There are five projects:\n• PhilGEPS Bid Monitoring System\n• Fully Automated Short Videos\n• AI Support Chatbot\n• Content Repurposing Automation (Zapier sample)\n• Gmail Attachment Processing (Make.com sample)\nAsk about any of them, or open the Previous Works section.', [['Open Previous Works', '#works']]],
     [/ai agent|llm|prompt engineering/, 'AI Agents and Chatbots: chatbot development, LLM integration and prompt engineering.', [['See services', '#services']]],
     [/scrap|playwright|data collection/, 'Python and Web Scraping: automated collection and processing of data, using Python and Playwright.', [['See services', '#services']]],
     [/crm|google sheets|spreadsheet|reporting|document workflow|email workflow|business system/, 'Business Systems: CRM, email and document workflows, plus Google Sheets automation and reporting.', [['See services', '#services']]],
