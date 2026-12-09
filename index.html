@@ -38,14 +38,18 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .card ul { padding-left:18px; }
   .tags { margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; }
   .tags span { font-size:.78rem; border:1px solid var(--line); border-radius:20px; padding:2px 10px; color:var(--accent); }
-  .ft-top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
-  .ft-brand p { margin:10px 0 0; max-width:340px; color:var(--muted); }
-  .ft-links { display:flex; flex-wrap:wrap; gap:6px 22px; padding-top:8px; }
-  .ft-links a { color:var(--muted); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; font-weight:600; }
-  .ft-links a:hover { color:var(--accent); }
-  .ft-links a[hidden] { display:none; }
-  .ft-bot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:.85rem; }
-  .ft-bot a { color:inherit; }
+  .ft-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:36px; align-items:start; }
+  .ft-brand p { margin:12px 0 0; max-width:320px; color:var(--muted); }
+  .ft-col { display:flex; flex-direction:column; gap:9px; }
+  .ft-col h4 { margin:0 0 4px; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  .ft-col a { color:var(--muted); text-decoration:none; font-size:.95rem; }
+  .ft-col a:hover { color:var(--accent); }
+  .ft-col a[hidden] { display:none; }
+  .ft-bot { display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:34px; font-size:.85rem; }
+  @media (max-width:760px) { .ft-grid { grid-template-columns:1fr 1fr; } .ft-brand { grid-column:1 / -1; } }
+  .ft-brand .logo { font-size:1.6rem; gap:12px; }
+  .ft-brand .logo svg { width:44px; height:44px; }
+  .ft-brand .bt small { display:none; }
   footer { padding:28px 0 96px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
   .works { display:grid; gap:24px; }
   .shot { display:block; margin-bottom:16px; background:#fff; border-radius:8px; padding:8px; }
@@ -371,17 +375,12 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 
 <footer>
   <div class="wrap">
-    <div class="ft-top">
+    <div class="ft-grid">
       <div class="ft-brand"><a class="logo" href="#top" aria-label="JCOM Automation by Clifford, Technical VA, home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><line x1="20" y1="3" x2="20" y2="8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="3" r="2.4" fill="var(--accent)"/><rect x="2" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="33.5" y="17" width="4.5" height="9" rx="2.2" fill="var(--accent)"/><rect x="6" y="8" width="28" height="26" rx="9" fill="var(--accent)"/><rect x="9.5" y="12" width="21" height="17" rx="6" fill="#0b1830"/><path d="M14 21q2.6-4 5.2 0M20.8 21q2.6-4 5.2 0" stroke="#e9fffb" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="bt"><b>JCOM <span>Automation</span></b><small>by Clifford, Technical VA</small></span></a><p>Automation that gives busy business owners their time back.</p></div>
-      <div class="ft-links">
-        <a href="https://calendar.app.google/MBHYinLUJM88cKCK9" target="_blank" rel="noopener">Book a call</a>
-        <a href="mailto:Catalan.cliffordpas@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/catalancliffordpas/" target="_blank" rel="noopener">LinkedIn</a>
-        <a id="b-upwork" href="#" target="_blank" rel="noopener" hidden>Upwork</a>
-        <a id="b-facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
-      </div>
+      <div class="ft-col"><h4>Explore</h4><a href="#services">Services</a><a href="#experience">Experience</a><a href="#works">Previous Works</a><a href="#testimonials">Testimonials</a><a href="#game">Play</a></div>
+      <div class="ft-col"><h4>Connect</h4><a href="https://calendar.app.google/MBHYinLUJM88cKCK9" target="_blank" rel="noopener">Book a call</a><a href="#inquiry">Send a message</a><a href="mailto:Catalan.cliffordpas@gmail.com">Email</a><a href="https://www.linkedin.com/in/catalancliffordpas/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.upwork.com/freelancers/~01ccac33f29069e080?mp_source=share" target="_blank" rel="noopener">Upwork</a><a id="b-facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a></div>
     </div>
-    <div class="ft-bot"><span>© 2026 Clifford Pas C. Catalan</span><span><a href="tel:+639615596091">+63 961 559 6091</a> · Nueva Ecija, Philippines</span></div>
+    <div class="ft-bot"><span>© 2026 Clifford Pas C. Catalan</span><span aria-hidden="true">•</span><span>Technical VA</span><span aria-hidden="true">•</span><span>Philippines (UTC+8)</span></div>
   </div>
 </footer>
 <script>
