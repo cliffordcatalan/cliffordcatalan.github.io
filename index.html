@@ -801,15 +801,14 @@ window.CHAT_WEBHOOK = '';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden && document.getElementById('lightbox').hidden) hide(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
   input.addEventListener('input', function () { if (window.jcomMood) window.jcomMood('surprised', 700); });
-  var seen = false; try { seen = sessionStorage.getItem('jcomTip') === '1'; } catch (e) {}
+  var seen = false;
   if (!seen) setTimeout(function () {
     if (!box.hidden) return;
     var msg = 'Hi, I am JCOM, Clifford’s Automated Assistant.', t = document.getElementById('jcom-tip-t'), n = 0;
-    tip.hidden = false; try { sessionStorage.setItem('jcomTip', '1'); } catch (e) {}
-    if (window.jcomMood) window.jcomMood('happy', 4200);
+    tip.hidden = false; if (window.jcomMood) window.jcomMood('happy', 4200);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) t.textContent = msg;
     else { var iv = setInterval(function () { n++; t.textContent = msg.slice(0, n); if (n >= msg.length) clearInterval(iv); }, 38); }
-    setTimeout(function () { tip.hidden = true; }, 11000);
+    setTimeout(function () { tip.hidden = true; }, 14000);
   }, 1000);
 })();
 </script>
