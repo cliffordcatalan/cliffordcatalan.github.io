@@ -93,13 +93,16 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   #inquiry-form input:focus, #inquiry-form textarea:focus { outline:2px solid var(--accent); }
   #inquiry-form:hover { transform:none; }
   .stage { display:block; position:relative; }
-  .hl { position:absolute; border:3px solid #0a8f7c; border-radius:6px; background:rgba(56,217,192,.28); box-shadow:0 0 14px #38d9c0; pointer-events:none; animation:blip .5s ease-out; }
-  .hl.past { background:rgba(56,217,192,.14); box-shadow:none; border-width:2px; animation:none; }
-  @keyframes blip { from { transform:scale(1.15); opacity:0; } }
+  .hl { position:absolute; border-radius:18px; pointer-events:none; background-repeat:no-repeat; z-index:2; animation:spot .9s ease-out, glow 1.6s ease-in-out .9s infinite; box-shadow:0 0 0 3px rgba(56,217,192,.0), 0 0 26px 6px rgba(56,217,192,.75); }
+  .hl.past { animation:none; box-shadow:0 0 0 1px rgba(56,217,192,.35), 0 0 10px 1px rgba(56,217,192,.3); }
+  .stage img { transition:filter .5s; }
+  .stage.running img { filter:brightness(.45) saturate(.6); }
+  @keyframes spot { from { opacity:0; transform:scale(1.12); } to { opacity:1; transform:none; } }
+  @keyframes glow { 50% { box-shadow:0 0 0 3px rgba(56,217,192,.0), 0 0 34px 10px rgba(56,217,192,.95); } }
   .demo { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }
   .demo .btn { margin:0; } .demo .btn:disabled { opacity:.6; cursor:default; }
   .step { color:var(--accent); font-weight:600; }
-  @media (prefers-reduced-motion:reduce) { .hl { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .hl { animation:none; } .stage img { transition:none; } }
   .case { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:12px 0; }
   .case > div { border-left:3px solid var(--accent); padding-left:12px; }
   .case h4 { color:var(--accent); }
@@ -540,7 +543,7 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
   var title = document.getElementById('lb-title'), run = document.getElementById('lb-run'), label = document.getElementById('lb-step'), closeBtn = document.getElementById('lb-close');
   var steps = [], timer = null, opener = null, idle = 'Simulated walkthrough of a successful run';
   function clearHl() { stage.querySelectorAll('.hl').forEach(function (x) { x.remove(); }); }
-  function stop() { clearTimeout(timer); timer = null; clearHl(); run.disabled = false; run.textContent = '▶ Test workflow'; label.textContent = idle; }
+  function stop() { clearTimeout(timer); timer = null; clearHl(); stage.classList.remove('running'); run.disabled = false; run.textContent = '▶ Test workflow'; label.textContent = idle; }
   function open(btn) {
     opener = btn; stop();
     var art = btn.closest('article'), ol = document.getElementById('lb-ol');
@@ -567,18 +570,23 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
       e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
+  function place(d) {
+    var q = JSON.parse(d.dataset.r), W = img.offsetWidth, H = img.offsetHeight, x = q[0] / 100 * W, y = q[1] / 100 * H, w = q[2] / 100 * W, h = q[3] / 100 * H;
+    d.style.left = (img.offsetLeft + x) + 'px'; d.style.top = (img.offsetTop + y) + 'px'; d.style.width = w + 'px'; d.style.height = h + 'px';
+    d.style.backgroundImage = 'url("' + img.currentSrc + '")'; d.style.backgroundSize = W + 'px ' + H + 'px'; d.style.backgroundPosition = (-x) + 'px ' + (-y) + 'px';
+  }
+  window.addEventListener('resize', function () { stage.querySelectorAll('.hl').forEach(place); });
   run.addEventListener('click', function () {
-    var i = 0; clearHl(); run.disabled = true; run.textContent = 'Running…';
+    var i = 0; clearHl(); run.disabled = true; run.textContent = 'Running…'; stage.classList.add('running');
     (function next() {
       stage.querySelectorAll('.hl').forEach(function (x) { x.classList.add('past'); });
-      if (i === steps.length) { label.textContent = '✓ Simulation complete'; run.disabled = false; run.textContent = '↻ Run again'; return; }
+      if (i === steps.length) { label.textContent = '✓ Simulation complete'; run.disabled = false; run.textContent = '↻ Run again'; timer = setTimeout(function () { clearHl(); stage.classList.remove('running'); }, 2500); return; }
       steps[i][1].forEach(function (p) {
-        var d = document.createElement('span'); d.className = 'hl';
-        d.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;height:' + p[3] + '%';
-        stage.appendChild(d);
+        var d = document.createElement('span'); d.className = 'hl'; d.dataset.r = JSON.stringify(p);
+        stage.appendChild(d); place(d);
       });
       label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i][0];
-      i += 1; timer = setTimeout(next, 900);
+      i += 1; timer = setTimeout(next, 2800);
     })();
   });
 })();
