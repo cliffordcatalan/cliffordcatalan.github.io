@@ -136,8 +136,9 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .lb[hidden] { display:none; }
   .lb-box { position:relative; width:min(1500px,96vw); max-height:96vh; overflow:auto; background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:18px 20px 20px; }
   .lb-box h3 { margin:0 48px 12px 0; }
-  .lb-cap { display:flex; align-items:center; gap:14px; min-height:64px; margin:0 0 10px; padding:10px 16px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-size:1.12rem; line-height:1.35; }
+  .lb-cap { display:flex; align-items:center; gap:14px; min-height:60px; margin:8px 0 0; padding:10px 16px; border-radius:10px; background:#10222b; color:#fff; font-size:1.12rem; line-height:1.35; }
   .lb-cap b { flex:none; padding:5px 12px; border-radius:999px; background:var(--accent); color:#06231e; font-size:.85rem; white-space:nowrap; }
+  .lb-box .stage.tall .lb-cap { margin:8px 0 0; }
   .lb-cap b:empty { display:none; }
   .lb-cap span { font-weight:600; }
   .lb-cap.on span { animation:capin .4s ease-out; }
@@ -536,8 +537,7 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
   <div class="lb-box">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
     <h3 id="lb-title"></h3>
-    <div class="lb-cap" id="lb-cap" aria-hidden="true"><b id="lb-capn"></b><span id="lb-capt"></span></div>
-    <div class="stage" id="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="stage" id="lb-stage"><img id="lb-img" alt=""><div class="lb-cap" id="lb-cap" aria-hidden="true"><b id="lb-capn"></b><span id="lb-capt"></span></div></div>
     <div class="demo"><button class="btn" type="button" id="lb-run">▶ Test workflow</button><span class="step" id="lb-step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
     <div class="outcome lb-out"><h4>Outcome</h4><p id="lb-outcome"></p></div>
     <div class="lb-how"><h4>How it works</h4><ol id="lb-ol"></ol></div>
