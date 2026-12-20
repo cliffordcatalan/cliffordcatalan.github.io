@@ -136,6 +136,12 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
   .lb[hidden] { display:none; }
   .lb-box { position:relative; width:min(1500px,96vw); max-height:96vh; overflow:auto; background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:18px 20px 20px; }
   .lb-box h3 { margin:0 48px 12px 0; }
+  .lb-cap { display:flex; align-items:center; gap:14px; min-height:64px; margin:0 0 10px; padding:10px 16px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-size:1.12rem; line-height:1.35; }
+  .lb-cap b { flex:none; padding:5px 12px; border-radius:999px; background:var(--accent); color:#06231e; font-size:.85rem; white-space:nowrap; }
+  .lb-cap b:empty { display:none; }
+  .lb-cap span { font-weight:600; }
+  .lb-cap.on span { animation:capin .4s ease-out; }
+  @keyframes capin { from { opacity:0; transform:translateY(5px); } }
   .lb-box .stage { background:#fff; border-radius:8px; padding:8px; }
   .lb-box .stage img { display:block; width:100%; height:auto; }
   .works .shot { height:300px; display:flex; align-items:center; justify-content:center; }
@@ -530,6 +536,7 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
   <div class="lb-box">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
     <h3 id="lb-title"></h3>
+    <div class="lb-cap" id="lb-cap" aria-hidden="true"><b id="lb-capn"></b><span id="lb-capt"></span></div>
     <div class="stage" id="lb-stage"><img id="lb-img" alt=""></div>
     <div class="demo"><button class="btn" type="button" id="lb-run">▶ Test workflow</button><span class="step" id="lb-step" aria-live="polite">Simulated walkthrough of a successful run</span></div>
     <div class="outcome lb-out"><h4>Outcome</h4><p id="lb-outcome"></p></div>
@@ -541,9 +548,11 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
 (function () {
   var box = document.getElementById('lightbox'), stage = document.getElementById('lb-stage'), img = document.getElementById('lb-img');
   var title = document.getElementById('lb-title'), run = document.getElementById('lb-run'), label = document.getElementById('lb-step'), closeBtn = document.getElementById('lb-close');
+  var capn = document.getElementById('lb-capn'), capt = document.getElementById('lb-capt'), cap = document.getElementById('lb-cap');
+  function setCap(n, t) { capn.textContent = n; capt.textContent = t; cap.classList.remove('on'); void cap.offsetWidth; cap.classList.add('on'); }
   var steps = [], timer = null, opener = null, idle = 'Simulated walkthrough of a successful run';
   function clearHl() { stage.querySelectorAll('.hl').forEach(function (x) { x.remove(); }); }
-  function stop() { clearTimeout(timer); timer = null; clearHl(); stage.classList.remove('running'); run.disabled = false; run.textContent = '▶ Test workflow'; label.textContent = idle; }
+  function stop() { clearTimeout(timer); timer = null; clearHl(); stage.classList.remove('running'); run.disabled = false; run.textContent = '▶ Test workflow'; label.textContent = idle; setCap('', 'Press “Test workflow” to watch how it runs, step by step.'); }
   function open(btn) {
     opener = btn; stop();
     var art = btn.closest('article'), ol = document.getElementById('lb-ol');
@@ -580,12 +589,12 @@ document.getElementById('inquiry-form').addEventListener('submit', function (e) 
     var i = 0; clearHl(); run.disabled = true; run.textContent = 'Running…'; stage.classList.add('running');
     (function next() {
       stage.querySelectorAll('.hl').forEach(function (x) { x.classList.add('past'); });
-      if (i === steps.length) { label.textContent = '✓ Simulation complete'; run.disabled = false; run.textContent = '↻ Run again'; timer = setTimeout(function () { clearHl(); stage.classList.remove('running'); }, 2500); return; }
+      if (i === steps.length) { label.textContent = '✓ Simulation complete'; setCap('Done', 'Run complete. Every step finished successfully.'); run.disabled = false; run.textContent = '↻ Run again'; timer = setTimeout(function () { clearHl(); stage.classList.remove('running'); }, 2500); return; }
       steps[i][1].forEach(function (p) {
         var d = document.createElement('span'); d.className = 'hl'; d.dataset.r = JSON.stringify(p);
         stage.appendChild(d); place(d);
       });
-      label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i][0];
+      label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i][0]; setCap('Step ' + (i + 1) + ' of ' + steps.length, steps[i][0]);
       i += 1; timer = setTimeout(next, 2800);
     })();
   });
